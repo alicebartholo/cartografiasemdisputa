@@ -139,11 +139,11 @@
         'circle-stroke-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#ffffff', '#1b1209'], 'circle-stroke-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.5, 1], 'circle-opacity': op, 'circle-stroke-opacity': op, 'circle-pitch-alignment': 'map' } }, before);
     } else if (d.tipo === 'calor') {
       map.addLayer({ id: d.id + '-h', type: 'heatmap', source: d.id, maxzoom: 14, paint: {
-        'heatmap-weight': 1,
-        'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 5, 0.6, 9, 1.2, 12, 2],
-        'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 5, 7, 8, 14, 10, 22, 12, 32, 14, 40],
+        'heatmap-weight': d.calorPeso || 1,
+        'heatmap-intensity': d.calorIntensidade || ['interpolate', ['linear'], ['zoom'], 5, 0.6, 9, 1.2, 12, 2],
+        'heatmap-radius': d.calorRaio || ['interpolate', ['linear'], ['zoom'], 5, 7, 8, 14, 10, 22, 12, 32, 14, 40],
         'heatmap-color': d.calorCores || ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,255,255,0)', 0.08, 'rgba(255,240,234,0.55)', 0.25, 'rgba(250,196,178,0.8)', 0.45, 'rgba(242,138,110,0.88)', 0.65, 'rgba(224,65,44,0.92)', 0.85, 'rgba(180,22,24,0.95)', 1, 'rgba(110,6,12,1)'],
-        'heatmap-opacity': ['interpolate', ['linear'], ['zoom'], (d.circMin || 11) + 0.5, 0.9 * op, (d.circMin || 11) + 2.5, 0] } }, before);
+        'heatmap-opacity': ['interpolate', ['linear'], ['zoom'], (d.circMin || 11) + 0.5, (d.calorOpac || 0.9) * op, (d.circMin || 11) + 2.5, 0] } }, before);
       map.addLayer({ id: d.id, type: 'circle', source: d.id, minzoom: d.circMin || 11, paint: {
         'circle-color': d.corExpr || '#f0b35e', 'circle-radius': ['interpolate', ['linear'], ['zoom'], d.circMin || 11, 2.5, 14, 7],
         'circle-stroke-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#ffffff', '#1b1209'], 'circle-stroke-width': 1,
@@ -220,7 +220,7 @@
     else if (d.tipo === 'circle') { map.setPaintProperty(d.id, 'circle-opacity', k); map.setPaintProperty(d.id, 'circle-stroke-opacity', k); }
     else if (d.tipo === 'extrude') map.setPaintProperty(d.id, 'fill-extrusion-opacity', .85 * k);
     else if (d.tipo === 'seed' || d.tipo === 'icone') map.setPaintProperty(d.id, 'icon-opacity', k);
-    else if (d.tipo === 'calor') { const z = d.circMin || 11; map.setPaintProperty(d.id + '-h', 'heatmap-opacity', ['interpolate', ['linear'], ['zoom'], z + .5, 0.9 * k, z + 2.5, 0]); map.setPaintProperty(d.id, 'circle-opacity', ['interpolate', ['linear'], ['zoom'], z, 0, z + 1.5, k]); map.setPaintProperty(d.id, 'circle-stroke-opacity', ['interpolate', ['linear'], ['zoom'], z, 0, z + 1.5, k]); }
+    else if (d.tipo === 'calor') { const z = d.circMin || 11; map.setPaintProperty(d.id + '-h', 'heatmap-opacity', ['interpolate', ['linear'], ['zoom'], z + .5, (d.calorOpac || 0.9) * k, z + 2.5, 0]); map.setPaintProperty(d.id, 'circle-opacity', ['interpolate', ['linear'], ['zoom'], z, 0, z + 1.5, k]); map.setPaintProperty(d.id, 'circle-stroke-opacity', ['interpolate', ['linear'], ['zoom'], z, 0, z + 1.5, k]); }
     else if (d.tipo === 'misto') { map.setPaintProperty(d.id + '-l', 'line-opacity', .9 * k); map.setPaintProperty(d.id, 'circle-opacity', k); map.setPaintProperty(d.id, 'circle-stroke-opacity', k); }
     else if (d.tipo === 'bordado') { map.setPaintProperty(d.id + '-lim', 'line-opacity', .9 * k); d.obras.forEach((o, i) => map.setPaintProperty(d.id + '-img' + i, 'raster-opacity', k)); }
   }

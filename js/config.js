@@ -161,7 +161,8 @@ CD.LAYERS = [
     titulo: p => 'Porto — ' + p.Nome, info: p => [['UF', p.Unidade_Fe], ['Rio', p.Local]] },
 
   // ---------------- desmatamento
-  { id: 'focos', grupo: 'fogo', nome: 'Focos de queimada · últimos 7 dias', sub: 'VIIRS (NASA/NOAA) · atualizado ao abrir o mapa', arquivo: 'focos-ao-vivo', tipo: 'calor', on: true, ao_vivo: true, atualizar_min: 30, circMin: 8,
+  { id: 'focos', grupo: 'fogo', nome: 'Focos de queimada · últimos 7 dias', sub: 'VIIRS (NASA/NOAA) · atualizado ao abrir o mapa', arquivo: 'focos-ao-vivo', tipo: 'calor', on: true, ao_vivo: true, atualizar_min: 30, circMin: 8, calorOpac: 0.75,
+    calorPeso: ['step', ['get', 'horas'], 1, 24, 0.5, 72, 0.25], calorIntensidade: ['interpolate', ['linear'], ['zoom'], 5, 0.12, 8, 0.35, 10, 0.8], calorRaio: ['interpolate', ['linear'], ['zoom'], 5, 3, 7, 5, 9, 9, 11, 14],
     calorCores: ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,255,200,0)', 0.08, 'rgba(255,236,150,0.55)', 0.25, 'rgba(255,190,60,0.8)', 0.45, 'rgba(255,128,20,0.88)', 0.65, 'rgba(235,60,10,0.92)', 0.85, 'rgba(190,20,10,0.95)', 1, 'rgba(110,0,0,1)'],
     corExpr: ['step', ['get', 'horas'], '#ff2a00', 24, '#ff8c1a', 72, '#ffd166'],
     sw: { cor: '#ff5a1a', forma: 'dot' },
