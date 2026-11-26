@@ -20,7 +20,7 @@ CD.MAPAS = {
 const AMBOS = ['ext', 'cos'];
 CD.LAYER_MAPAS = {
   pontos: AMBOS, ti: AMBOS, quilombos: AMBOS, comunidades: AMBOS, uc: AMBOS,
-  hv_com: ['ext'], rodovia: ['ext'], portos: ['ext'], urb: ['ext'], desm_acum: ['ext'], focos: ['ext'],
+  hv_com: ['ext'], rodovia: ['ext'], portos: ['ext'], urb: ['ext'], desm_acum: ['ext'], focos: ['ext'], focos_inpe: ['ext'],
   en_lug: ['cos'], en_bord: ['cos'], bor_pts: ['cos'], bor_lim: ['cos'], arq: ['cos'], agua: AMBOS
 };
 // mapa de cada ponto narrativo: percurso primeiro, depois categoria
@@ -161,6 +161,13 @@ CD.LAYERS = [
     titulo: p => 'Porto — ' + p.Nome, info: p => [['UF', p.Unidade_Fe], ['Rio', p.Local]] },
 
   // ---------------- desmatamento
+  { id: 'focos_inpe', grupo: 'fogo', nome: 'Focos recentes · últimas 48 h', sub: 'INPE · todos os satélites · atualiza a cada 10 min', arquivo: 'focos-inpe-ao-vivo', tipo: 'circle', on: true, ao_vivo: true, atualizar_min: 10, raio: 2.6,
+    corExpr: ['step', ['get', 'horas'], '#ff0033', 3, '#ff5a00', 12, '#ffa200', 24, '#ffe08a'],
+    sw: { cor: '#ff0033', forma: 'dot' },
+    legenda: [['#ff0033', 'Menos de 3 horas'], ['#ff5a00', '3 a 12 horas'], ['#ffa200', '12 a 24 horas'], ['#ffe08a', '24 a 48 horas']],
+    desc: 'Focos de queimada das últimas 48 horas no recorte, do Programa Queimadas do INPE, com todos os satélites que o INPE usa — inclusive o geoestacionário GOES-19, que passa a cada 10 minutos, e os polares NOAA-20/21, Aqua, Terra e MetOp. É a camada mais atualizada: os arquivos do INPE saem a cada 10 minutos e o mapa busca os novos sozinho. Um mesmo fogo pode aparecer várias vezes, detectado por satélites diferentes. A contagem no cartão destaca os focos dentro do território Borari de Alter do Chão, da Resex Tapajós-Arapiuns, da Flona do Tapajós e das terras indígenas.',
+    titulo: p => 'Foco de queimada · ' + (p.quando || ''),
+    info: p => [['Detectado', p.quando], ['Há', p.horas != null ? (p.horas < 1 ? 'menos de 1 hora' : p.horas + ' horas') : ''], ['Satélite', p.satelite], ['Território', p.territorio], ['Fonte', 'INPE · Programa Queimadas (focos a cada 10 min)']] },
   { id: 'focos', grupo: 'fogo', nome: 'Focos de queimada · últimos 7 dias', sub: 'VIIRS (NASA/NOAA) · atualizado ao abrir o mapa', arquivo: 'focos-ao-vivo', tipo: 'calor', on: true, ao_vivo: true, atualizar_min: 30, circMin: 8, calorOpac: 0.75,
     calorPeso: ['step', ['get', 'horas'], 1, 24, 0.5, 72, 0.25], calorIntensidade: ['interpolate', ['linear'], ['zoom'], 5, 0.12, 8, 0.35, 10, 0.8], calorRaio: ['interpolate', ['linear'], ['zoom'], 5, 3, 7, 5, 9, 9, 11, 14],
     calorCores: ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,255,200,0)', 0.08, 'rgba(255,236,150,0.55)', 0.25, 'rgba(255,190,60,0.8)', 0.45, 'rgba(255,128,20,0.88)', 0.65, 'rgba(235,60,10,0.92)', 0.85, 'rgba(190,20,10,0.95)', 1, 'rgba(110,0,0,1)'],
@@ -199,4 +206,44 @@ CD.LOADERS.focos = async function () {
   }
   const h24 = feats.filter(f => f.properties.horas != null && f.properties.horas < 24).length;
   return { fc: { type: 'FeatureCollection', features: feats }, resumo: `${feats.length.toLocaleString('pt-BR')} focos em 7 dias · ${h24.toLocaleString('pt-BR')} nas últimas 24 h` };
+};
+
+/* ---- focos do INPE (arquivos de 10 em 10 minutos), com cache por arquivo */
+CD.LOADERS.focos_inpe = async function (d) {
+  const base = 'https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/10min/';
+  const B = [-58.08, -5.44, -52.39, -0.83], H = 48, agora = Date.now();
+  d._cache = d._cache || {};
+  const idx = await (await fetch(base, { cache: 'no-store' })).text();
+  const nomes = [...idx.matchAll(/href="(focos_10min_(\d{8})_(\d{4})\.csv)"/g)].map(m => ({ f: m[1], t: Date.UTC(+m[2].slice(0, 4), +m[2].slice(4, 6) - 1, +m[2].slice(6, 8), +m[3].slice(0, 2), +m[3].slice(2, 4)) }))
+    .filter(o => agora - o.t <= (H + 1) * 3600e3);
+  const vivos = new Set(nomes.map(o => o.f)); Object.keys(d._cache).forEach(k => { if (!vivos.has(k)) delete d._cache[k]; });
+  const falta = nomes.filter(o => !d._cache[o.f]);
+  for (let i = 0; i < falta.length; i += 24) await Promise.all(falta.slice(i, i + 24).map(async o => {
+    try { const t = await (await fetch(base + o.f)).text(); const pts = [];
+      t.trim().split('\n').slice(1).forEach(l => { const c = l.split(','); const lat = +c[0], lon = +c[1];
+        if (lon >= B[0] && lon <= B[2] && lat >= B[1] && lat <= B[3]) pts.push([lon, lat, (c[2] || '').trim(), (c[3] || '').trim()]); });
+      d._cache[o.f] = pts; } catch (e) { }
+  }));
+  // territórios para a contagem (carregados uma vez)
+  if (!d._terr) { const ld = async u => { try { return (await (await fetch(u)).json()).features; } catch (e) { return []; } };
+    const [uc, ti, bor] = await Promise.all([ld('data/icmbio.geojson'), ld('data/terras_indigenas.geojson'), ld('data/borari_limites.geojson')]);
+    d._terr = [...bor.filter(f => f.properties.tipo === 'auto').map(f => ['TI Borari de Alter do Chão (autodemarcação)', f.geometry]),
+      ...uc.filter(f => /Arapiuns|Floresta Nacional Do Tapaj/i.test(f.properties.nome)).map(f => [/Arapiuns/.test(f.properties.nome) ? 'Resex Tapajós-Arapiuns' : 'Flona do Tapajós', f.geometry]),
+      ...ti.map(f => [f.properties.nome, f.geometry])];
+    d._terr.forEach(t => { let a = 180, b = 90, c = -180, e = -90; (t[1].type === 'Polygon' ? [t[1].coordinates] : t[1].coordinates).forEach(p => p[0].forEach(([x, y]) => { a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); e = Math.max(e, y); })); t[2] = [a, b, c, e]; }); }
+  const pip = (x, y, g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).some(poly => { let ins = false;
+    poly.forEach((r, k) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } if (k === 0) ins = c; else if (c) ins = false; }); return ins; });
+  const fmt = t => t.toLocaleString('pt-BR', { timeZone: 'America/Santarem', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' (hora local)';
+  const feats = [], cont = {};
+  Object.values(d._cache).forEach(pts => pts.forEach(([x, y, sat, dt]) => {
+    const t = new Date(dt.replace(' ', 'T') + 'Z'); const h = (agora - t) / 3600e3; if (!(h <= H)) return;
+    const terr = d._terr.find(([, g, bb]) => x >= bb[0] && x <= bb[2] && y >= bb[1] && y <= bb[3] && pip(x, y, g)); const tn = terr ? terr[0] : '';
+    if (tn && h < 24) cont[tn] = (cont[tn] || 0) + 1;
+    feats.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [x, y] }, properties: { horas: Math.round(h * 10) / 10, quando: fmt(t), satelite: sat, territorio: tn } });
+  }));
+  feats.sort((a, b) => b.properties.horas - a.properties.horas); // os mais novos desenhados por cima
+  const h24 = feats.filter(f => f.properties.horas < 24).length, h3 = feats.filter(f => f.properties.horas < 3).length;
+  const destaque = ['TI Borari de Alter do Chão (autodemarcação)', 'Resex Tapajós-Arapiuns', 'Flona do Tapajós'].map(k => `${k.replace(' (autodemarcação)', '')}: ${cont[k] || 0}`).join(' · ');
+  return { fc: { type: 'FeatureCollection', features: feats },
+    resumo: `${h3.toLocaleString('pt-BR')} focos nas últimas 3 h · ${h24.toLocaleString('pt-BR')} em 24 h (${destaque})` };
 };

@@ -5,7 +5,7 @@
     map: null, points: { type: 'FeatureCollection', features: [] }, markers: {}, atlasMarkers: [], cityMarkers: [],
     year: 2025, playing: null, data: {}, loaded: {}, current: null, tour: null, draft: null
   };
-  const ORDER = ['desm_acum', 'agua', 'uc', 'ti', 'bor_lim', 'quilombos', 'urb', 'rodovia', 'hv_com', 'arq', 'focos', 'portos', 'en_lug', 'comunidades', 'bor_pts', 'en_bord'];
+  const ORDER = ['desm_acum', 'agua', 'uc', 'ti', 'bor_lim', 'quilombos', 'urb', 'rodovia', 'hv_com', 'arq', 'focos', 'focos_inpe', 'portos', 'en_lug', 'comunidades', 'bor_pts', 'en_bord'];
   M.mapa = 'cos';
   const inMapa = d => !CD.LAYER_MAPAS || !CD.LAYER_MAPAS[d.id] || CD.LAYER_MAPAS[d.id].includes(M.mapa);
   const catNoMapa = c => !CD.MAPAS || CD.MAPAS[M.mapa].cats.includes(c);
@@ -107,11 +107,11 @@
     const load = CD.LOADERS && CD.LOADERS[d.id]; if (!load) return;
     const card = () => $(`.layer[data-id="${d.id}"]`);
     try {
-      const r = await load(); const src = M.map.getSource(d.id); if (!src) return;
+      const r = await load(d); const src = M.map.getSource(d.id); if (!src) return;
       src.setData(r.fc); d.resumo = r.resumo; d.atualizado = new Date();
       const c = card(); c && c.classList.remove('loading');
       const sm = c && c.querySelector('.layer-name small'); if (sm) sm.textContent = r.resumo + ' · ' + d.atualizado.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-      if (!d._avisado) { CD.toast('Queimadas: ' + r.resumo + '.'); d._avisado = true; }
+      if (!d._avisado) { CD.toast(d.nome + ': ' + r.resumo + '.'); d._avisado = true; }
     } catch (e) {
       console.warn('ao vivo', d.id, e); const c = card(); c && c.classList.remove('loading');
       CD.toast('Não foi possível buscar os focos de queimada agora (' + (e.message || e) + '). Tente recarregar mais tarde.', true);
