@@ -5,7 +5,7 @@
     map: null, points: { type: 'FeatureCollection', features: [] }, markers: {}, atlasMarkers: [], cityMarkers: [],
     year: 2025, playing: null, data: {}, loaded: {}, current: null, tour: null, draft: null
   };
-  const ORDER = ['desm_acum', 'agua', 'uc', 'ti', 'bor_lim', 'quilombos', 'urb', 'rodovia', 'hv_com', 'arq', 'queimadas', 'portos', 'en_lug', 'comunidades', 'queimadas_noticias', 'bor_pts', 'en_bord'];
+  const ORDER = ['desm_acum', 'agua', 'uc', 'ti', 'bor_lim', 'quilombos', 'urb', 'rodovia', 'hv_com', 'arq', 'queimadas', 'portos', 'en_lug', 'comunidades', 'bor_pts', 'en_bord'];
   M.mapa = 'cos';
   const inMapa = d => !CD.LAYER_MAPAS || !CD.LAYER_MAPAS[d.id] || CD.LAYER_MAPAS[d.id].includes(M.mapa);
   const catNoMapa = c => !CD.MAPAS || CD.MAPAS[M.mapa].cats.includes(c);
@@ -144,7 +144,10 @@
         'heatmap-radius': d.calorRaio || ['interpolate', ['linear'], ['zoom'], 5, 7, 8, 14, 10, 22, 12, 32, 14, 40],
         'heatmap-color': d.calorCores || ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,255,255,0)', 0.08, 'rgba(255,240,234,0.55)', 0.25, 'rgba(250,196,178,0.8)', 0.45, 'rgba(242,138,110,0.88)', 0.65, 'rgba(224,65,44,0.92)', 0.85, 'rgba(180,22,24,0.95)', 1, 'rgba(110,6,12,1)'],
         'heatmap-opacity': ['interpolate', ['linear'], ['zoom'], (d.circMin || 11) + 0.5, (d.calorOpac || 0.9) * op, (d.circMin || 11) + 2.5, 0] } }, before);
-      map.addLayer({ id: d.id, type: 'circle', source: d.id, minzoom: d.circMin || 11, paint: {
+      if (d.pontosNoticia) map.addLayer({ id: d.id, type: 'circle', source: d.id, filter: ['==', ['get', 'noticia'], 1], paint: {
+        'circle-color': d.corExpr, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 4, 10, 8, 14, 12],
+        'circle-stroke-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#ffffff', '#ffd2a8'], 'circle-stroke-width': 2, 'circle-opacity': op, 'circle-stroke-opacity': op } }, before);
+      else map.addLayer({ id: d.id, type: 'circle', source: d.id, minzoom: d.circMin || 11, paint: {
         'circle-color': d.corExpr || '#f0b35e', 'circle-radius': ['interpolate', ['linear'], ['zoom'], d.circMin || 11, 2.5, 14, 7],
         'circle-stroke-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#ffffff', '#1b1209'], 'circle-stroke-width': 1,
         'circle-opacity': ['interpolate', ['linear'], ['zoom'], d.circMin || 11, 0, (d.circMin || 11) + 1.5, op], 'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], d.circMin || 11, 0, (d.circMin || 11) + 1.5, op] } }, before);
@@ -220,7 +223,7 @@
     else if (d.tipo === 'circle') { map.setPaintProperty(d.id, 'circle-opacity', k); map.setPaintProperty(d.id, 'circle-stroke-opacity', k); }
     else if (d.tipo === 'extrude') map.setPaintProperty(d.id, 'fill-extrusion-opacity', .85 * k);
     else if (d.tipo === 'seed' || d.tipo === 'icone') map.setPaintProperty(d.id, 'icon-opacity', k);
-    else if (d.tipo === 'calor') { const z = d.circMin || 11; map.setPaintProperty(d.id + '-h', 'heatmap-opacity', ['interpolate', ['linear'], ['zoom'], z + .5, (d.calorOpac || 0.9) * k, z + 2.5, 0]); map.setPaintProperty(d.id, 'circle-opacity', ['interpolate', ['linear'], ['zoom'], z, 0, z + 1.5, k]); map.setPaintProperty(d.id, 'circle-stroke-opacity', ['interpolate', ['linear'], ['zoom'], z, 0, z + 1.5, k]); }
+    else if (d.tipo === 'calor') { const z = d.circMin || 11; map.setPaintProperty(d.id + '-h', 'heatmap-opacity', ['interpolate', ['linear'], ['zoom'], z + .5, (d.calorOpac || 0.9) * k, z + 2.5, 0]); if (d.pontosNoticia) { map.setPaintProperty(d.id, 'circle-opacity', k); map.setPaintProperty(d.id, 'circle-stroke-opacity', k); } else { map.setPaintProperty(d.id, 'circle-opacity', ['interpolate', ['linear'], ['zoom'], z, 0, z + 1.5, k]); map.setPaintProperty(d.id, 'circle-stroke-opacity', ['interpolate', ['linear'], ['zoom'], z, 0, z + 1.5, k]); } }
     else if (d.tipo === 'misto') { map.setPaintProperty(d.id + '-l', 'line-opacity', .9 * k); map.setPaintProperty(d.id, 'circle-opacity', k); map.setPaintProperty(d.id, 'circle-stroke-opacity', k); }
     else if (d.tipo === 'bordado') { map.setPaintProperty(d.id + '-lim', 'line-opacity', .9 * k); d.obras.forEach((o, i) => map.setPaintProperty(d.id + '-img' + i, 'raster-opacity', k)); }
   }
