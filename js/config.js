@@ -20,7 +20,7 @@ CD.MAPAS = {
 const AMBOS = ['ext', 'cos'];
 CD.LAYER_MAPAS = {
   pontos: AMBOS, ti: AMBOS, quilombos: AMBOS, comunidades: AMBOS, uc: AMBOS,
-  hv_com: ['ext'], rodovia: ['ext'], portos: ['ext'], urb: ['ext'], desm_acum: ['ext'],
+  hv_com: ['ext'], rodovia: ['ext'], portos: ['ext'], urb: ['ext'], desm_acum: ['ext'], focos: ['ext'],
   en_lug: ['cos'], en_bord: ['cos'], bor_pts: ['cos'], bor_lim: ['cos'], arq: ['cos'], agua: AMBOS
 };
 // mapa de cada ponto narrativo: percurso primeiro, depois categoria
@@ -57,6 +57,7 @@ CD.GROUPS = [
   { id: 'mem', nome: 'Memória' },
   { id: 'agua', nome: 'Águas' },
   { id: 'infra', nome: 'Infraestrutura & capital' },
+  { id: 'fogo', nome: 'Queimadas · monitoramento' },
   { id: 'desm', nome: 'Desmatamento (PRODES)' }
 ];
 
@@ -160,9 +161,41 @@ CD.LAYERS = [
     titulo: p => 'Porto — ' + p.Nome, info: p => [['UF', p.Unidade_Fe], ['Rio', p.Local]] },
 
   // ---------------- desmatamento
+  { id: 'focos', grupo: 'fogo', nome: 'Focos de queimada · últimos 7 dias', sub: 'VIIRS (NASA/NOAA) · atualizado ao abrir o mapa', arquivo: 'focos-ao-vivo', tipo: 'calor', on: true, ao_vivo: true, atualizar_min: 30, circMin: 8,
+    calorCores: ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,255,200,0)', 0.08, 'rgba(255,236,150,0.55)', 0.25, 'rgba(255,190,60,0.8)', 0.45, 'rgba(255,128,20,0.88)', 0.65, 'rgba(235,60,10,0.92)', 0.85, 'rgba(190,20,10,0.95)', 1, 'rgba(110,0,0,1)'],
+    corExpr: ['step', ['get', 'horas'], '#ff2a00', 24, '#ff8c1a', 72, '#ffd166'],
+    sw: { cor: '#ff5a1a', forma: 'dot' },
+    legenda: [['#ff2a00', 'Últimas 24 horas'], ['#ff8c1a', '1 a 3 dias'], ['#ffd166', '3 a 7 dias']],
+    desc: 'Focos de calor detectados pelos satélites VIIRS (Suomi-NPP, NOAA-20 e NOAA-21) nos últimos 7 dias, no recorte da pesquisa. Os dados são buscados ao vivo (NASA FIRMS, via serviço público da Esri) toda vez que o mapa abre e a cada 30 minutos. De longe, a camada mostra a concentração; aproximando, cada foco aparece com a cor da idade. Um foco é um pixel de ~375 m mais quente que o entorno: indica fogo ativo, mas não mede a área queimada.',
+    titulo: p => 'Foco de calor · ' + (p.quando || ''),
+    info: p => [['Detectado', p.quando], ['Há', p.horas != null ? (p.horas < 1 ? 'menos de 1 hora' : p.horas + ' horas') : ''], ['Satélite', p.satelite], ['Período', p.periodo], ['Confiança', p.confianca], ['Potência radiativa (FRP)', p.frp != null ? p.frp + ' MW' : ''], ['Fonte', 'NASA FIRMS · VIIRS 375 m (NRT)']] },
   { id: 'desm_acum', grupo: 'desm', nome: 'Desmatamento acumulado', sub: 'PRODES/INPE · até 2025', arquivo: 'data/desmatamento_acumulado.geojson', tipo: 'fill', on: true,
     cor: '#9a9a9a', opac: 0.7, sw: { cor: '#9a9a9a' },
     legenda: [['#9a9a9a', 'Área desmatada até 2025']],
     desc: 'Toda a floresta suprimida por corte raso no recorte, segundo o PRODES/INPE: a máscara histórica até 2007 somada aos incrementos anuais de 2008 a 2025. Para leveza, o mapa exibe polígonos a partir de 20 ha (40 ha na máscara histórica); as estatísticas consideram todos os polígonos.',
     titulo: p => p.y <= 2007 ? 'Desmatamento até 2007' : 'Desmatamento ' + p.y, info: p => [['Período', p.y <= 2007 ? 'até 2007' : 'PRODES ' + p.y], ['Área', (p.a * 100).toFixed(1) + ' ha'], ['Fonte', 'PRODES/INPE']] }
 ];
+
+/* ---- dados ao vivo: focos de calor VIIRS (NASA FIRMS via Esri Living Atlas) */
+CD.LOADERS = CD.LOADERS || {};
+CD.LOADERS.focos = async function () {
+  const base = 'https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Satellite_VIIRS_Thermal_Hotspots_and_Fire_Activity/FeatureServer/0/query';
+  const b = [-58.08, -5.44, -52.39, -0.83];
+  const sat = { N: 'Suomi-NPP', N20: 'NOAA-20', N21: 'NOAA-21' }, conf = { low: 'baixa', nominal: 'nominal', high: 'alta', l: 'baixa', n: 'nominal', h: 'alta' };
+  const feats = []; let off = 0;
+  for (let k = 0; k < 10; k++) {
+    const q = new URLSearchParams({ where: '1=1', geometry: b.join(','), geometryType: 'esriGeometryEnvelope', inSR: '4326', spatialRel: 'esriSpatialRelIntersects',
+      outFields: 'acq_time,hours_old,satellite,confidence,frp,daynight', returnGeometry: 'true', outSR: '4326', geometryPrecision: '4',
+      resultOffset: String(off), resultRecordCount: '16000', orderByFields: 'OBJECTID', f: 'geojson' });
+    const r = await fetch(base + '?' + q); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json(); const fs = j.features || [];
+    fs.forEach(f => { const p = f.properties || {}; const t = p.acq_time ? new Date(p.acq_time) : null;
+      f.properties = { horas: p.hours_old != null ? Math.round(p.hours_old) : null, quando: t ? t.toLocaleString('pt-BR', { timeZone: 'America/Santarem', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' (hora local)' : '',
+        satelite: sat[p.satellite] || p.satellite || '', confianca: conf[(p.confidence || '').toLowerCase()] || p.confidence || '', frp: p.frp != null ? Math.round(p.frp * 10) / 10 : null,
+        periodo: p.daynight === 'D' ? 'dia' : p.daynight === 'N' ? 'noite' : '' }; feats.push(f); });
+    if (!(j.properties && j.properties.exceededTransferLimit) && fs.length < 16000) break;
+    off += fs.length;
+  }
+  const h24 = feats.filter(f => f.properties.horas != null && f.properties.horas < 24).length;
+  return { fc: { type: 'FeatureCollection', features: feats }, resumo: `${feats.length.toLocaleString('pt-BR')} focos em 7 dias · ${h24.toLocaleString('pt-BR')} nas últimas 24 h` };
+};

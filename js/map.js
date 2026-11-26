@@ -5,7 +5,7 @@
     map: null, points: { type: 'FeatureCollection', features: [] }, markers: {}, atlasMarkers: [], cityMarkers: [],
     year: 2025, playing: null, data: {}, loaded: {}, current: null, tour: null, draft: null
   };
-  const ORDER = ['desm_acum', 'agua', 'uc', 'ti', 'bor_lim', 'quilombos', 'urb', 'rodovia', 'hv_com', 'arq', 'portos', 'en_lug', 'comunidades', 'bor_pts', 'en_bord'];
+  const ORDER = ['desm_acum', 'agua', 'uc', 'ti', 'bor_lim', 'quilombos', 'urb', 'rodovia', 'hv_com', 'arq', 'focos', 'portos', 'en_lug', 'comunidades', 'bor_pts', 'en_bord'];
   M.mapa = 'cos';
   const inMapa = d => !CD.LAYER_MAPAS || !CD.LAYER_MAPAS[d.id] || CD.LAYER_MAPAS[d.id].includes(M.mapa);
   const catNoMapa = c => !CD.MAPAS || CD.MAPAS[M.mapa].cats.includes(c);
@@ -102,11 +102,28 @@
     draw('semente', ['#ff8a5a', '#e0431c', '#9c2310'], ['#3a3330', '#050403']);
     draw('semente-escura', ['#e2572e', '#b52a12', '#6e1608'], ['#2a2220', '#030202']);
   }
+  /* camadas com dados buscados na hora (ex.: focos de queimada) */
+  async function carregarAoVivo(d) {
+    const load = CD.LOADERS && CD.LOADERS[d.id]; if (!load) return;
+    const card = () => $(`.layer[data-id="${d.id}"]`);
+    try {
+      const r = await load(); const src = M.map.getSource(d.id); if (!src) return;
+      src.setData(r.fc); d.resumo = r.resumo; d.atualizado = new Date();
+      const c = card(); c && c.classList.remove('loading');
+      const sm = c && c.querySelector('.layer-name small'); if (sm) sm.textContent = r.resumo + ' · ' + d.atualizado.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      if (!d._avisado) { CD.toast('Queimadas: ' + r.resumo + '.'); d._avisado = true; }
+    } catch (e) {
+      console.warn('ao vivo', d.id, e); const c = card(); c && c.classList.remove('loading');
+      CD.toast('Não foi possível buscar os focos de queimada agora (' + (e.message || e) + '). Tente recarregar mais tarde.', true);
+    }
+    clearTimeout(d._timer); if (d.atualizar_min) d._timer = setTimeout(() => { if (M.map.getSource(d.id)) carregarAoVivo(d); }, d.atualizar_min * 60000);
+  }
   function addLayer(d) {
     const map = M.map;
     if (map.getLayer(layerIds(d)[0])) { setVis(d, true); return; }
     const card = $(`.layer[data-id="${d.id}"]`); card && card.classList.add('loading');
-    if (!map.getSource(d.id)) map.addSource(d.id, { type: 'geojson', data: d.arquivo, generateId: true });
+    if (!map.getSource(d.id)) map.addSource(d.id, { type: 'geojson', data: d.ao_vivo ? { type: 'FeatureCollection', features: [] } : d.arquivo, generateId: true });
+    if (d.ao_vivo) carregarAoVivo(d);
     const before = beforeIdFor(d.id);
     const op = d.opMul == null ? 1 : d.opMul;
     if (d.tipo === 'fill') {
@@ -125,12 +142,12 @@
         'heatmap-weight': 1,
         'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 5, 0.6, 9, 1.2, 12, 2],
         'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 5, 7, 8, 14, 10, 22, 12, 32, 14, 40],
-        'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,255,255,0)', 0.08, 'rgba(255,240,234,0.55)', 0.25, 'rgba(250,196,178,0.8)', 0.45, 'rgba(242,138,110,0.88)', 0.65, 'rgba(224,65,44,0.92)', 0.85, 'rgba(180,22,24,0.95)', 1, 'rgba(110,6,12,1)'],
-        'heatmap-opacity': ['interpolate', ['linear'], ['zoom'], 11.5, 0.9 * op, 13.5, 0] } }, before);
-      map.addLayer({ id: d.id, type: 'circle', source: d.id, minzoom: 11, paint: {
-        'circle-color': d.corExpr || '#f0b35e', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 3, 14, 7],
+        'heatmap-color': d.calorCores || ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,255,255,0)', 0.08, 'rgba(255,240,234,0.55)', 0.25, 'rgba(250,196,178,0.8)', 0.45, 'rgba(242,138,110,0.88)', 0.65, 'rgba(224,65,44,0.92)', 0.85, 'rgba(180,22,24,0.95)', 1, 'rgba(110,6,12,1)'],
+        'heatmap-opacity': ['interpolate', ['linear'], ['zoom'], (d.circMin || 11) + 0.5, 0.9 * op, (d.circMin || 11) + 2.5, 0] } }, before);
+      map.addLayer({ id: d.id, type: 'circle', source: d.id, minzoom: d.circMin || 11, paint: {
+        'circle-color': d.corExpr || '#f0b35e', 'circle-radius': ['interpolate', ['linear'], ['zoom'], d.circMin || 11, 2.5, 14, 7],
         'circle-stroke-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#ffffff', '#1b1209'], 'circle-stroke-width': 1,
-        'circle-opacity': ['interpolate', ['linear'], ['zoom'], 11, 0, 12.5, op], 'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 11, 0, 12.5, op] } }, before);
+        'circle-opacity': ['interpolate', ['linear'], ['zoom'], d.circMin || 11, 0, (d.circMin || 11) + 1.5, op], 'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], d.circMin || 11, 0, (d.circMin || 11) + 1.5, op] } }, before);
     } else if (d.tipo === 'misto') {
       const lp = { 'line-color': d.corLinha || '#c8102e', 'line-width': d.largura || 2, 'line-opacity': .9 * op };
       if (d.dash) lp['line-dasharray'] = d.dash;
@@ -203,7 +220,7 @@
     else if (d.tipo === 'circle') { map.setPaintProperty(d.id, 'circle-opacity', k); map.setPaintProperty(d.id, 'circle-stroke-opacity', k); }
     else if (d.tipo === 'extrude') map.setPaintProperty(d.id, 'fill-extrusion-opacity', .85 * k);
     else if (d.tipo === 'seed' || d.tipo === 'icone') map.setPaintProperty(d.id, 'icon-opacity', k);
-    else if (d.tipo === 'calor') { map.setPaintProperty(d.id + '-h', 'heatmap-opacity', ['interpolate', ['linear'], ['zoom'], 11.5, 0.9 * k, 13.5, 0]); map.setPaintProperty(d.id, 'circle-opacity', ['interpolate', ['linear'], ['zoom'], 11, 0, 12.5, k]); map.setPaintProperty(d.id, 'circle-stroke-opacity', ['interpolate', ['linear'], ['zoom'], 11, 0, 12.5, k]); }
+    else if (d.tipo === 'calor') { const z = d.circMin || 11; map.setPaintProperty(d.id + '-h', 'heatmap-opacity', ['interpolate', ['linear'], ['zoom'], z + .5, 0.9 * k, z + 2.5, 0]); map.setPaintProperty(d.id, 'circle-opacity', ['interpolate', ['linear'], ['zoom'], z, 0, z + 1.5, k]); map.setPaintProperty(d.id, 'circle-stroke-opacity', ['interpolate', ['linear'], ['zoom'], z, 0, z + 1.5, k]); }
     else if (d.tipo === 'misto') { map.setPaintProperty(d.id + '-l', 'line-opacity', .9 * k); map.setPaintProperty(d.id, 'circle-opacity', k); map.setPaintProperty(d.id, 'circle-stroke-opacity', k); }
     else if (d.tipo === 'bordado') { map.setPaintProperty(d.id + '-lim', 'line-opacity', .9 * k); d.obras.forEach((o, i) => map.setPaintProperty(d.id + '-img' + i, 'raster-opacity', k)); }
   }
