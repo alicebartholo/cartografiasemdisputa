@@ -15,5 +15,7 @@
 !/server.py
 !/server.ps1
 !/iniciar_servidor.bat
+!/.github/
+!/scripts/
 # Nunca publicar: bibliografia (PDFs com direitos autorais), dados brutos grandes,
 # backups e versões antigas. (Já ficam fora pela regra /* acima.)

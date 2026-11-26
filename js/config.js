@@ -20,7 +20,7 @@ CD.MAPAS = {
 const AMBOS = ['ext', 'cos'];
 CD.LAYER_MAPAS = {
   pontos: AMBOS, ti: AMBOS, quilombos: AMBOS, comunidades: AMBOS, uc: AMBOS,
-  hv_com: ['ext'], rodovia: ['ext'], portos: ['ext'], urb: ['ext'], desm_acum: ['ext'], focos: ['ext'], focos_inpe: ['ext'],
+  hv_com: ['ext'], rodovia: ['ext'], portos: ['ext'], urb: ['ext'], desm_acum: ['ext'], focos_30d: ['ext'], focos_inpe: ['ext'],
   en_lug: ['cos'], en_bord: ['cos'], bor_pts: ['cos'], bor_lim: ['cos'], arq: ['cos'], agua: AMBOS
 };
 // mapa de cada ponto narrativo: percurso primeiro, depois categoria
@@ -168,15 +168,16 @@ CD.LAYERS = [
     desc: 'Focos de queimada das últimas 48 horas no recorte, do Programa Queimadas do INPE, com todos os satélites que o INPE usa — inclusive o geoestacionário GOES-19, que passa a cada 10 minutos, e os polares NOAA-20/21, Aqua, Terra e MetOp. É a camada mais atualizada: os arquivos do INPE saem a cada 10 minutos e o mapa busca os novos sozinho. Um mesmo fogo pode aparecer várias vezes, detectado por satélites diferentes. A contagem no cartão destaca os focos dentro do território Borari de Alter do Chão, da Resex Tapajós-Arapiuns, da Flona do Tapajós e das terras indígenas.',
     titulo: p => 'Foco de queimada · ' + (p.quando || ''),
     info: p => [['Detectado', p.quando], ['Há', p.horas != null ? (p.horas < 1 ? 'menos de 1 hora' : p.horas + ' horas') : ''], ['Satélite', p.satelite], ['Território', p.territorio], ['Fonte', 'INPE · Programa Queimadas (focos a cada 10 min)']] },
-  { id: 'focos', grupo: 'fogo', nome: 'Focos de queimada · últimos 7 dias', sub: 'VIIRS (NASA/NOAA) · atualizado ao abrir o mapa', arquivo: 'focos-ao-vivo', tipo: 'calor', on: true, ao_vivo: true, atualizar_min: 30, circMin: 8, calorOpac: 0.75,
-    calorPeso: ['step', ['get', 'horas'], 1, 24, 0.5, 72, 0.25], calorIntensidade: ['interpolate', ['linear'], ['zoom'], 5, 0.12, 8, 0.35, 10, 0.8], calorRaio: ['interpolate', ['linear'], ['zoom'], 5, 3, 7, 5, 9, 9, 11, 14],
+  { id: 'focos_30d', grupo: 'fogo', nome: 'Focos de queimada · últimos 30 dias', sub: 'INPE · VIIRS e MODIS · atualizado a cada 6 horas', arquivo: 'data/focos_30d.geojson', tipo: 'calor', on: true, ao_vivo: true, atualizar_min: 60, circMin: 8, calorOpac: 0.75,
+    calorPeso: ['interpolate', ['linear'], ['get', 'n'], 1, 0.3, 5, 0.7, 20, 1], calorIntensidade: ['interpolate', ['linear'], ['zoom'], 5, 0.25, 8, 0.6, 10, 1], calorRaio: ['interpolate', ['linear'], ['zoom'], 5, 3, 7, 6, 9, 11, 11, 16],
     calorCores: ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,255,200,0)', 0.08, 'rgba(255,236,150,0.55)', 0.25, 'rgba(255,190,60,0.8)', 0.45, 'rgba(255,128,20,0.88)', 0.65, 'rgba(235,60,10,0.92)', 0.85, 'rgba(190,20,10,0.95)', 1, 'rgba(110,0,0,1)'],
-    corExpr: ['step', ['get', 'horas'], '#ff2a00', 24, '#ff8c1a', 72, '#ffd166'],
+    corExpr: ['step', ['get', 'ha_dias'], '#ff2a00', 2, '#ff8c1a', 7, '#ffc04d', 15, '#ffe9a8'],
     sw: { cor: '#ff5a1a', forma: 'dot' },
-    legenda: [['#ff2a00', 'Últimas 24 horas'], ['#ff8c1a', '1 a 3 dias'], ['#ffd166', '3 a 7 dias']],
-    desc: 'Focos de calor detectados pelos satélites VIIRS (Suomi-NPP, NOAA-20 e NOAA-21) nos últimos 7 dias, no recorte da pesquisa. Os dados são buscados ao vivo (NASA FIRMS, via serviço público da Esri) toda vez que o mapa abre e a cada 30 minutos. De longe, a camada mostra a concentração; aproximando, cada foco aparece com a cor da idade. Um foco é um pixel de ~375 m mais quente que o entorno: indica fogo ativo, mas não mede a área queimada.',
-    titulo: p => 'Foco de calor · ' + (p.quando || ''),
-    info: p => [['Detectado', p.quando], ['Há', p.horas != null ? (p.horas < 1 ? 'menos de 1 hora' : p.horas + ' horas') : ''], ['Satélite', p.satelite], ['Período', p.periodo], ['Confiança', p.confianca], ['Potência radiativa (FRP)', p.frp != null ? p.frp + ' MW' : ''], ['Fonte', 'NASA FIRMS · VIIRS 375 m (NRT)']] },
+    legenda: [['#ff2a00', 'Fogo nos últimos 2 dias'], ['#ff8c1a', '2 a 7 dias'], ['#ffc04d', '7 a 15 dias'], ['#ffe9a8', '15 a 30 dias']],
+    desc: 'Onde houve fogo no último mês, segundo o Programa Queimadas do INPE (satélites VIIRS e MODIS, de melhor resolução). As detecções foram agrupadas em células de ~2,8 km: cada ponto mostra quantas vezes o fogo foi detectado ali, em quantos dias diferentes e quando foi a última vez. De longe, o mapa de calor mostra onde o fogo se concentrou. O arquivo é refeito sozinho a cada 6 horas no GitHub.',
+    titulo: p => (p.municipio ? p.municipio + ' · ' : '') + p.n + (p.n > 1 ? ' detecções' : ' detecção'),
+    info: p => { const u = p.ultimo ? new Date(p.ultimo.replace(' ', 'T') + 'Z') : null;
+      return [['Última detecção', u ? u.toLocaleString('pt-BR', { timeZone: 'America/Santarem', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' (hora local)' : ''], ['Detecções no mês', p.n], ['Dias com fogo', p.dias], ['Município', p.municipio], ['Dias sem chuva', p.dias_sem_chuva], ['Risco de fogo (INPE)', p.risco ? Math.round(p.risco * 100) + '%' : ''], ['Fonte', 'INPE · Programa Queimadas · células de ~2,8 km']]; } },
   { id: 'desm_acum', grupo: 'desm', nome: 'Desmatamento acumulado', sub: 'PRODES/INPE · até 2025', arquivo: 'data/desmatamento_acumulado.geojson', tipo: 'fill', on: true,
     cor: '#9a9a9a', opac: 0.7, sw: { cor: '#9a9a9a' },
     legenda: [['#9a9a9a', 'Área desmatada até 2025']],
@@ -246,4 +247,12 @@ CD.LOADERS.focos_inpe = async function (d) {
   const destaque = ['TI Borari de Alter do Chão (autodemarcação)', 'Resex Tapajós-Arapiuns', 'Flona do Tapajós'].map(k => `${k.replace(' (autodemarcação)', '')}: ${cont[k] || 0}`).join(' · ');
   return { fc: { type: 'FeatureCollection', features: feats },
     resumo: `${h3.toLocaleString('pt-BR')} focos nas últimas 3 h · ${h24.toLocaleString('pt-BR')} em 24 h (${destaque})` };
+};
+
+/* ---- focos dos últimos 30 dias: arquivo gerado pelo GitHub Actions (scripts/focos_30d.py) */
+CD.LOADERS.focos_30d = async function () {
+  const r = await fetch('data/focos_30d.geojson', { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json(); const n = j.deteccoes || 0;
+  const g = j.gerado && /UTC/.test(j.gerado) ? new Date(j.gerado.replace(' UTC', 'Z').replace(' ', 'T')).toLocaleString('pt-BR', { timeZone: 'America/Santarem', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+  return { fc: j, resumo: j.features.length ? `${n.toLocaleString('pt-BR')} detecções em ${j.features.length.toLocaleString('pt-BR')} lugares · dados de ${g}` : 'aguardando a primeira atualização automática' };
 };
