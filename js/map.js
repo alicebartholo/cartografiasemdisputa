@@ -138,7 +138,7 @@
         'circle-color': d.corExpr || d.cor, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, (d.raio || 4) * .6, 10, (d.raio || 4) * 1.4, 14, (d.raio || 4) * 2.2],
         'circle-stroke-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#ffffff', '#1b1209'], 'circle-stroke-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.5, 1], 'circle-opacity': op, 'circle-stroke-opacity': op, 'circle-pitch-alignment': 'map' } }, before);
     } else if (d.tipo === 'calor') {
-      map.addLayer({ id: d.id + '-h', type: 'heatmap', source: d.id, maxzoom: 14, paint: {
+      map.addLayer({ id: d.id + '-h', type: 'heatmap', source: d.id, maxzoom: d.circMin > 14 ? 24 : 14, paint: {
         'heatmap-weight': d.calorPeso || 1,
         'heatmap-intensity': d.calorIntensidade || ['interpolate', ['linear'], ['zoom'], 5, 0.6, 9, 1.2, 12, 2],
         'heatmap-radius': d.calorRaio || ['interpolate', ['linear'], ['zoom'], 5, 7, 8, 14, 10, 22, 12, 32, 14, 40],
