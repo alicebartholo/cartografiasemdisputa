@@ -1,0 +1,176 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -54.915,
+     -2.53
+    ]
+   },
+   "properties": {
+    "nome": "Igarapé do Camarão e Lago Verde (APA de Alter do Chão)",
+    "data": "30/10 a 16/11/2026",
+    "ha": "352 ha entre o Camarão e o igarapé do Macaco (IFPA); 58 ha só no Camarão, na primeira estimativa",
+    "texto": "Focos desde 30/10 na área do igarapé do Camarão, que alimenta o Lago Verde, com fogo subterrâneo na turfa perto da margem e da nascente, onde os brigadistas não conseguem chegar. Três imóveis rurais autodeclarados no CAR se sobrepõem à área queimada. Em 7/11 os Borari fizeram vigília no igarapé; em 8/11 a Rede de Brigadas do Baixo Tapajós mobilizou 32 brigadistas. A APIB levou o caso ao STF (ADPF 743) e pediu investigação da PF; o Ibama multou e embargou cerca de 60 ha no Lago Verde.",
+    "causa": "Fogo para abrir loteamentos, grilagem e especulação imobiliária (denúncias do povo Borari, APIB e brigadistas).",
+    "fontes": "[[\"Revista Fórum, 11/11/2026\", \"https://revistaforum.com.br/meio-ambiente-e-sustentabilidade/indigenas-fogo-grilagem-para/\"], [\"Diário do Pará, 31/10/2026\", \"https://diariodopara.com.br/para/queimadas-no-para-mpf-cobra-reforco-urgente-e-situacao-em-alter-do-chao-preocupa/\"], [\"APIB, 11/11/2026\", \"https://apiboficial.org/2026/11/11/apib-aciona-stf-por-plano-emergencial-contra-incendios-e-pede-investigacao-da-pf-sobre-queimadas-no-para/\"], [\"Agência Brasil, 15/11/2026\", \"https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-11/para-tem-61-cidades-em-situacao-de-emergencia-por-incendios-florestais\"], [\"Outras Palavras, 16/11/2026\", \"https://outraspalavras.net/outras-cidades/alter-do-chao-o-fogo-que-loteia-um-paraiso/\"]]",
+    "precisao": "aproximada: trecho do igarapé que deságua no Lago Verde pelo sudeste"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -54.905,
+     -2.455
+    ]
+   },
+   "properties": {
+    "nome": "Savana de Ponta de Pedras (APA de Alter do Chão, setor A)",
+    "data": "10/8 a 11/11/2026",
+    "ha": "1.064 ha (a maior parte dos 1.775 ha queimados na APA)",
+    "texto": "Segundo levantamento do IFPA com imagens Sentinel-2, 1.775 ha da APA de Alter do Chão queimaram entre agosto e novembro — cerca de 11% da APA e 2,6 vezes a média anual de 40 anos. A maior parte foi na savana do setor de Ponta de Pedras. Uma área sob suspeita de grilagem queimou 19 vezes desde 1985. A Polícia Federal abriu inquérito em 10/11, quando a brigada de Alter contava 564 ha queimados.",
+    "causa": "\"Ação coordenada para grilagem e especulação imobiliária\": fogo ateado em vários pontos ao mesmo tempo para dividir as brigadas.",
+    "fontes": "[[\"Outras Palavras, 16/11/2026\", \"https://outraspalavras.net/outras-cidades/alter-do-chao-o-fogo-que-loteia-um-paraiso/\"], [\"Revista Amazônia, 25/11/2026\", \"https://revistaamazonia.com.br/fogo-alter-do-chao-66-cidades-emergencia-para-el-nino\"], [\"G1 via Aliados Brasil, 10/11/2026\", \"https://www.aliadosbrasiloficial.com.br/noticia/pf-abre-investigacao-para-apurar-incendios-em-alter-do-chao-onde-fogo-ja-destruiu-mais-de-564-hectares\"]]",
+    "precisao": "aproximada: savana entre Ponta de Pedras e a PA-457"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -54.965,
+     -2.565
+    ]
+   },
+   "properties": {
+    "nome": "Pindobal e Laranjal (APA de Alter do Chão, setor C)",
+    "data": "agosto a novembro/2026",
+    "ha": "190 ha",
+    "texto": "No setor C da APA, ao longo dos 9 km da estrada do Pindobal, queimaram cerca de 190 ha, perto dos assentamentos agroextrativistas PAE Pindobal e Eixo Forte e das aldeias Borari de Caranazal e Curucuruí.",
+    "causa": "Mesmo padrão de fogo em vários pontos, com estradas usadas para acesso e fuga (IFPA / Outras Palavras).",
+    "fontes": "[[\"Outras Palavras, 16/11/2026\", \"https://outraspalavras.net/outras-cidades/alter-do-chao-o-fogo-que-loteia-um-paraiso/\"]]",
+    "precisao": "aproximada: estrada do Pindobal"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -54.948,
+     -2.508
+    ]
+   },
+   "properties": {
+    "nome": "Borari bloqueiam a estrada de Alter do Chão",
+    "data": "22 a 24/11/2026",
+    "ha": "",
+    "texto": "Na noite de 22/11 o povo Borari bloqueou a estrada de acesso a Alter do Chão para cobrar ação contra os incêndios. A reunião com a Prefeitura de Santarém em 23/11 terminou sem compromissos; em 24/11 a qualidade do ar em Santarém estava \"muito ruim\". O Estado decretou emergência ambiental (12/11) e emergência nível 2 (13/11).",
+    "causa": "Os Borari apontam os incêndios como criminosos, para grilagem e para expulsar as comunidades indígenas.",
+    "fontes": "[[\"Combate Racismo Ambiental / Terra de Direitos, 24/11/2026\", \"https://racismoambiental.net.br/2026/11/24/apos-mobilizacao-do-povo-borari-prefeitura-de-santarem-pa-nao-apresenta-resposta-para-crise-dos-incendios\"]]",
+    "precisao": "entrada da vila de Alter do Chão"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -55.2,
+     -2.72
+    ]
+   },
+   "properties": {
+    "nome": "Resex Tapajós-Arapiuns: roças queimadas",
+    "data": "até 14/11/2026",
+    "ha": "cerca de 1.300 ha",
+    "texto": "Cerca de 1,3 mil ha queimaram na Reserva Extrativista Tapajós-Arapiuns, atingindo roças de mandioca e áreas de coleta de castanha. A Defesa Civil levou alimentos e atendimento de saúde e considerou retirar famílias.",
+    "causa": "Para o presidente do ICMBio, há \"uma ação criminosa muito clara\".",
+    "fontes": "[[\"G1 via Aliados Brasil, 14/11/2026\", \"https://www.aliadosbrasiloficial.com.br/noticia/santarem-no-norte-do-brasil-recebe-reforco-contra-incendios-que-ameacam-territorios-indigenas\"]]",
+    "precisao": "indicativa: a notícia não localiza as roças dentro da Resex"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -54.954,
+     -2.2
+    ]
+   },
+   "properties": {
+    "nome": "Arapixuna: fogo perto da comunidade Membeca",
+    "data": "a partir de 13/10/2026",
+    "ha": "",
+    "texto": "Incêndio iniciado em 13/10 perto da comunidade Membeca (Campo da Natureza), na região do Arapixuna, ameaçou Aninduba, São José, Maicá e Amarí — cerca de 4 mil pessoas em 31 comunidades. A prefeitura pediu aviões, bombeiros e Força Nacional (ofício de 20/10).",
+    "causa": "Sem causa específica apontada.",
+    "fontes": "[[\"Agenda Capital, 21/10/2026\", \"https://agendacapital.com.br/santarem-pede-socorro-diante-da-seca-do-tapajos-e-de-queimadas-que-ameacam-comunidades-ribeirinhas-e-indigenas/\"]]",
+    "precisao": "aproximada: comunidade Mambeca/Membeca (OSM)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -55.06,
+     -3.15
+    ]
+   },
+   "properties": {
+    "nome": "Flona do Tapajós (São Jorge) e TI Munduruku-Taquara",
+    "data": "outubro/2026",
+    "ha": "",
+    "texto": "O MPF relatou fogo ateado por um fazendeiro na Floresta Nacional do Tapajós, na região de São Jorge, e incêndios ameaçando a TI Munduruku de Takuara, às margens da BR-163. Uma restrição da Segup estadual impediu o apoio a fiscalizações federais na Flona.",
+    "causa": "O conselho indígena de Takuara culpa grileiros, madeireiros e fazendeiros contrários à demarcação.",
+    "fontes": "[[\"Diário do Pará, 31/10/2026\", \"https://diariodopara.com.br/para/queimadas-no-para-mpf-cobra-reforco-urgente-e-situacao-em-alter-do-chao-preocupa/\"]]",
+    "precisao": "aproximada: entre São Jorge e Takuara"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -54.7343,
+     -2.4196
+    ]
+   },
+   "properties": {
+    "nome": "Orla de Santarém: Bosque da Vera Paz",
+    "data": "23/11/2026",
+    "ha": "",
+    "texto": "Incêndio no Bosque da Vera Paz, na orla de Santarém (Av. Tapajós, bairro Aldeia), queimou a vegetação e atingiu embarcações próximas; o Corpo de Bombeiros apagou as chamas. O local fica junto ao terminal da Cargill.",
+    "causa": "Sem informação.",
+    "fontes": "[[\"Estado do Pará Online, 23/11/2026\", \"https://estadodoparaonline.com/incendio-destroi-vegetacao-e-atinge-embarcacoes-em-santarem\"]]",
+    "precisao": "Praça/Bosque da Vera Paz (OSM)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -55.58,
+     -0.95
+    ]
+   },
+   "properties": {
+    "nome": "Zo’é: focos em território de povo de recente contato",
+    "data": "novembro/2026",
+    "ha": "",
+    "texto": "Três focos de incêndio atingiram a área dos Zo’é (cerca de 350 pessoas), povo de recente contato no norte de Óbidos, entre ao menos oito terras indígenas e unidades de conservação ameaçadas pelo fogo no oeste do Pará.",
+    "causa": "Não informada.",
+    "fontes": "[[\"G1 via Aliados Brasil, 14/11/2026\", \"https://www.aliadosbrasiloficial.com.br/noticia/santarem-no-norte-do-brasil-recebe-reforco-contra-incendios-que-ameacam-territorios-indigenas\"]]",
+    "precisao": "indicativa: TI Zo’é"
+   }
+  }
+ ]
+}

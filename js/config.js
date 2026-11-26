@@ -20,7 +20,7 @@ CD.MAPAS = {
 const AMBOS = ['ext', 'cos'];
 CD.LAYER_MAPAS = {
   pontos: AMBOS, ti: AMBOS, quilombos: AMBOS, comunidades: AMBOS, uc: AMBOS,
-  hv_com: ['ext'], rodovia: ['ext'], portos: ['ext'], urb: ['ext'], desm_acum: ['ext'], focos_30d: ['ext'], focos_inpe: ['ext'],
+  hv_com: ['ext'], rodovia: ['ext'], portos: ['ext'], urb: ['ext'], desm_acum: ['ext'], queimadas: ['ext'], queimadas_noticias: ['ext'],
   en_lug: ['cos'], en_bord: ['cos'], bor_pts: ['cos'], bor_lim: ['cos'], arq: ['cos'], agua: AMBOS
 };
 // mapa de cada ponto narrativo: percurso primeiro, depois categoria
@@ -161,25 +161,20 @@ CD.LAYERS = [
     titulo: p => 'Porto — ' + p.Nome, info: p => [['UF', p.Unidade_Fe], ['Rio', p.Local]] },
 
   // ---------------- desmatamento
-  { id: 'focos_inpe', grupo: 'fogo', nome: 'Focos recentes · últimas 48 h', sub: 'INPE · todos os satélites · atualiza a cada 10 min', arquivo: 'focos-inpe-ao-vivo', tipo: 'calor', on: true, ao_vivo: true, atualizar_min: 10, circMin: 24, calorOpac: 0.85,
-    calorPeso: ['step', ['get', 'horas'], 1, 3, 0.7, 12, 0.45, 24, 0.25], calorIntensidade: ['interpolate', ['linear'], ['zoom'], 5, 0.3, 8, 0.7, 11, 1.4, 14, 2.2], calorRaio: ['interpolate', ['linear'], ['zoom'], 5, 4, 7, 7, 9, 12, 11, 20, 14, 34],
+  { id: 'queimadas', grupo: 'fogo', nome: 'Queimadas · último mês até agora', sub: 'INPE · últimos 30 dias + focos a cada 10 min', arquivo: 'queimadas-ao-vivo', tipo: 'calor', on: true, ao_vivo: true, atualizar_min: 10, circMin: 24, calorOpac: 0.8,
+    calorPeso: ['get', 'peso'], calorIntensidade: ['interpolate', ['linear'], ['zoom'], 5, 0.3, 8, 0.7, 11, 1.3, 14, 2.1], calorRaio: ['interpolate', ['linear'], ['zoom'], 5, 4, 7, 7, 9, 12, 11, 19, 14, 32],
     calorCores: ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,255,200,0)', 0.08, 'rgba(255,236,150,0.55)', 0.25, 'rgba(255,190,60,0.8)', 0.45, 'rgba(255,128,20,0.88)', 0.65, 'rgba(235,60,10,0.92)', 0.85, 'rgba(190,20,10,0.95)', 1, 'rgba(110,0,0,1)'],
-    corExpr: ['step', ['get', 'horas'], '#ff0033', 3, '#ff5a00', 12, '#ffa200', 24, '#ffe08a'],
-    sw: { cor: '#ff0033', forma: 'dot' },
-    legenda: [['#ffe896', 'Poucos focos'], ['#ff9a28', 'Concentração média'], ['#d4200c', 'Muitos focos'], ['#6e0000', 'Concentração muito alta']],
-    desc: 'Focos de queimada das últimas 48 horas no recorte, do Programa Queimadas do INPE, com todos os satélites que o INPE usa — inclusive o geoestacionário GOES-19, que passa a cada 10 minutos, e os polares NOAA-20/21, Aqua, Terra e MetOp. É a camada mais atualizada: os arquivos do INPE saem a cada 10 minutos e o mapa busca os novos sozinho. Um mesmo fogo pode aparecer várias vezes, detectado por satélites diferentes. A contagem no cartão destaca os focos dentro do território Borari de Alter do Chão, da Resex Tapajós-Arapiuns, da Flona do Tapajós e das terras indígenas.',
-    titulo: p => 'Foco de queimada · ' + (p.quando || ''),
-    info: p => [['Detectado', p.quando], ['Há', p.horas != null ? (p.horas < 1 ? 'menos de 1 hora' : p.horas + ' horas') : ''], ['Satélite', p.satelite], ['Território', p.territorio], ['Fonte', 'INPE · Programa Queimadas (focos a cada 10 min)']] },
-  { id: 'focos_30d', grupo: 'fogo', nome: 'Focos de queimada · últimos 30 dias', sub: 'INPE · VIIRS e MODIS · atualizado a cada 6 horas', arquivo: 'data/focos_30d.geojson', tipo: 'calor', on: true, ao_vivo: true, atualizar_min: 60, circMin: 24, calorOpac: 0.75,
-    calorPeso: ['interpolate', ['linear'], ['get', 'n'], 1, 0.3, 5, 0.7, 20, 1], calorIntensidade: ['interpolate', ['linear'], ['zoom'], 5, 0.25, 8, 0.6, 11, 1.2, 14, 2], calorRaio: ['interpolate', ['linear'], ['zoom'], 5, 3, 7, 6, 9, 11, 11, 18, 14, 30],
-    calorCores: ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,255,200,0)', 0.08, 'rgba(255,236,150,0.55)', 0.25, 'rgba(255,190,60,0.8)', 0.45, 'rgba(255,128,20,0.88)', 0.65, 'rgba(235,60,10,0.92)', 0.85, 'rgba(190,20,10,0.95)', 1, 'rgba(110,0,0,1)'],
-    corExpr: ['step', ['get', 'ha_dias'], '#ff2a00', 2, '#ff8c1a', 7, '#ffc04d', 15, '#ffe9a8'],
     sw: { cor: '#ff5a1a', forma: 'dot' },
-    legenda: [['#ffe896', 'Poucos focos'], ['#ff9a28', 'Concentração média'], ['#d4200c', 'Muitos focos'], ['#6e0000', 'Concentração muito alta']],
-    desc: 'Onde houve fogo no último mês, segundo o Programa Queimadas do INPE (satélites VIIRS e MODIS, de melhor resolução). As detecções foram agrupadas em células de ~2,8 km: cada ponto mostra quantas vezes o fogo foi detectado ali, em quantos dias diferentes e quando foi a última vez. O mapa de calor mostra onde o fogo se concentrou no mês (quanto mais escuro, mais detecções). O arquivo é refeito sozinho a cada 6 horas no GitHub.',
-    titulo: p => (p.municipio ? p.municipio + ' · ' : '') + p.n + (p.n > 1 ? ' detecções' : ' detecção'),
-    info: p => { const u = p.ultimo ? new Date(p.ultimo.replace(' ', 'T') + 'Z') : null;
-      return [['Última detecção', u ? u.toLocaleString('pt-BR', { timeZone: 'America/Santarem', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' (hora local)' : ''], ['Detecções no mês', p.n], ['Dias com fogo', p.dias], ['Município', p.municipio], ['Dias sem chuva', p.dias_sem_chuva], ['Risco de fogo (INPE)', p.risco ? Math.round(p.risco * 100) + '%' : ''], ['Fonte', 'INPE · Programa Queimadas · células de ~2,8 km']]; } },
+    legenda: [['#ffe896', 'Pouco fogo'], ['#ff9a28', 'Concentração média'], ['#d4200c', 'Muito fogo'], ['#6e0000', 'Concentração muito alta']],
+    desc: 'Uma camada só para o fogo no recorte: junta onde houve queimada nos últimos 30 dias (focos diários do INPE, satélites VIIRS e MODIS, agrupados em células de ~2,8 km) com os focos das últimas 48 horas, que o INPE publica a cada 10 minutos com todos os satélites, inclusive o GOES-19. O que é mais recente pesa mais no mapa de calor. A camada se atualiza sozinha enquanto o mapa está aberto.' },
+  { id: 'queimadas_noticias', grupo: 'fogo', nome: 'Queimadas nas notícias', sub: 'Alter do Chão, igarapé do Camarão, Resex, Arapixuna e outros · out–nov/2026', arquivo: 'data/queimadas_noticias.geojson', tipo: 'circle', on: true, raio: 6.5,
+    corExpr: '#1a0a06', sw: { cor: '#1a0a06', forma: 'dot' },
+    legenda: [['#1a0a06', 'Incêndio relatado na imprensa (clique para ler)']],
+    desc: 'Incêndios do outono de 2026 relatados pela imprensa e por organizações indígenas e socioambientais, com área queimada, causas apontadas e providências. Localizações aproximadas.',
+    titulo: p => p.nome,
+    corpo: p => { let f = []; try { f = JSON.parse(p.fontes || '[]'); } catch (e) { }
+      return `<p class="bor-tipo" style="background:#8a1c0a">${CD.esc(p.data || '')}</p>${p.ha ? `<p class="bor-txt"><b>Área queimada:</b> ${CD.esc(p.ha)}</p>` : ''}<p class="bor-txt">${CD.esc(p.texto || '')}</p>${p.causa ? `<p class="bor-txt"><b>Causas apontadas:</b> ${CD.esc(p.causa)}</p>` : ''}<p class="bor-txt"><b>Fontes:</b><br>${f.map(([t, u]) => `<a href="${CD.esc(u)}" target="_blank" rel="noopener">${CD.esc(t)} ↗</a>`).join('<br>')}</p>`; },
+    info: p => [['Localização', p.precisao]] },
   { id: 'desm_acum', grupo: 'desm', nome: 'Desmatamento acumulado', sub: 'PRODES/INPE · até 2025', arquivo: 'data/desmatamento_acumulado.geojson', tipo: 'fill', on: true,
     cor: '#9a9a9a', opac: 0.7, sw: { cor: '#9a9a9a' },
     legenda: [['#9a9a9a', 'Área desmatada até 2025']],
@@ -257,4 +252,23 @@ CD.LOADERS.focos_30d = async function () {
   const j = await r.json(); const n = j.deteccoes || 0;
   const g = j.gerado && /UTC/.test(j.gerado) ? new Date(j.gerado.replace(' UTC', 'Z').replace(' ', 'T')).toLocaleString('pt-BR', { timeZone: 'America/Santarem', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
   return { fc: j, resumo: j.features.length ? `${n.toLocaleString('pt-BR')} detecções em ${j.features.length.toLocaleString('pt-BR')} lugares · dados de ${g}` : 'aguardando a primeira atualização automática' };
+};
+
+/* ---- camada única de queimadas: 30 dias (arquivo do GitHub Actions) + 48 h ao vivo (INPE) */
+CD.LOADERS.queimadas = async function (d) {
+  d._mes = d._mes || { t: 0 };
+  const [vivo, mes] = await Promise.allSettled([
+    CD.LOADERS.focos_inpe(d),
+    Date.now() - d._mes.t > 3600e3 ? CD.LOADERS.focos_30d().then(r => (d._mes = { t: Date.now(), r }, r)) : Promise.resolve(d._mes.r)
+  ]);
+  const feats = [];
+  if (mes.status === 'fulfilled' && mes.value) mes.value.fc.features.forEach(f => { const p = f.properties;
+    feats.push({ type: 'Feature', geometry: f.geometry, properties: { peso: Math.min(1, 0.15 + p.n / 25) * (p.ha_dias < 7 ? 0.6 : 0.35) } }); });
+  if (vivo.status === 'fulfilled') vivo.value.fc.features.forEach(f => { const h = f.properties.horas;
+    feats.push({ type: 'Feature', geometry: f.geometry, properties: { peso: h < 3 ? 1 : h < 12 ? 0.75 : h < 24 ? 0.55 : 0.35 } }); });
+  if (!feats.length) throw new Error(vivo.reason || mes.reason || 'sem dados');
+  const partes = [];
+  if (vivo.status === 'fulfilled') partes.push(vivo.value.resumo);
+  if (mes.status === 'fulfilled' && mes.value && mes.value.fc.features.length) partes.push('mês: ' + mes.value.resumo);
+  return { fc: { type: 'FeatureCollection', features: feats }, resumo: partes.join(' · ') };
 };
