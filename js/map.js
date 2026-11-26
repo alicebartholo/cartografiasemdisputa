@@ -234,7 +234,7 @@
         <div class="layer ${d.on ? 'on' : ''}" data-id="${d.id}">
           <div class="layer-row">
             <span class="sw ${d.sw && d.sw.forma ? d.sw.forma : ''}" style="background:${d.sw ? d.sw.cor : '#888'}"></span>
-            <div class="layer-name">${d.nome}${d.sub ? `<small>${d.sub}</small>` : ''}</div>
+            <div class="layer-name">${d.nome}${d.resumo ? `<small>${d.resumo} · ${d.atualizado.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</small>` : d.sub ? `<small>${d.sub}</small>` : ''}</div>
             <span class="loading-dot"></span>
             <button class="more" title="Opções e legenda">${CD.icon('dots')}</button>
             <label class="tg"><input type="checkbox" ${d.on ? 'checked' : ''}><span></span></label>
