@@ -12,7 +12,6 @@
     $('#mapView').classList.toggle('on', isMap(m));
     $('#atlasView').classList.toggle('on', m === 'atlas');
     $('#dossieView').classList.toggle('on', m === 'dossie');
-    $('#cadernoView').classList.toggle('on', m === 'caderno');
     if (m === 'dossie') loadDossie(App.dzDoc);
     if (isMap(m) && CD.Map.map) setTimeout(() => CD.Map.map.resize(), 30);
     if (m === 'atlas' && !CD.Atlas.cur) CD.Atlas.renderGallery();
@@ -112,8 +111,7 @@
       App.dzDoc = id || App.dzDoc || 'narrativas';
       App.setMode('dossie', false);
     } else if (m === 'caderno') {
-      App.setMode('caderno', false);
-      CD.Caderno.open(+id || 0);
+      location.replace('#' + CD.MAPAS[App.lastMap || 'cos'].hash); return;   // caderno retirado do site
     } else if (m === 'mapa' || m === '') {
       if (id) {
         await App.mapReady;
@@ -150,7 +148,7 @@
     await CD.api.check();
     await CD.Atlas.load();
     CD.Atlas.init();
-    $$('.modes button').forEach(b => b.onclick = () => { if (b.dataset.mode === 'atlas') location.hash = CD.Atlas.cur ? '#atlas/' + CD.Atlas.cur.id : '#atlas'; else if (b.dataset.mode === 'dossie') location.hash = '#dossie/' + (App.dzDoc || 'narrativas'); else if (b.dataset.mode === 'caderno') location.hash = '#caderno'; else location.hash = '#' + CD.MAPAS[b.dataset.mode].hash; });
+    $$('.modes button').forEach(b => b.onclick = () => { if (b.dataset.mode === 'atlas') location.hash = CD.Atlas.cur ? '#atlas/' + CD.Atlas.cur.id : '#atlas'; else if (b.dataset.mode === 'dossie') location.hash = '#dossie/' + (App.dzDoc || 'narrativas'); else location.hash = '#' + CD.MAPAS[b.dataset.mode].hash; });
     $('#brand').onclick = showIntro;
     $('#btnAbout').onclick = () => $('#about').classList.add('on');
     $('#btnEdit').onclick = () => App.setEditing(!document.body.classList.contains('editing'));
@@ -160,7 +158,6 @@
     $$('[data-go]').forEach(b => b.onclick = async () => {
       hideIntro(); const g = b.dataset.go;
       if (g === 'dossie') location.hash = '#dossie';
-      else if (g === 'caderno') location.hash = '#caderno';
       else if (g === 'tour') App.startTour('principal');
       else if (g === 'ext' || g === 'cos') location.hash = '#' + CD.MAPAS[g].hash;
       else location.hash = '#cosmologia';
@@ -172,7 +169,7 @@
         const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css'; document.head.appendChild(l); setTimeout(res, 8000); });
     }
     if (!window.maplibregl) {
-      CD.toast('Não foi possível carregar a biblioteca de mapas (sem internet?). O caderno e os dossiês continuam disponíveis.', true);
+      CD.toast('Não foi possível carregar a biblioteca de mapas (sem internet?). Os dossiês continuam disponíveis.', true);
       App.mapReady = Promise.resolve();
       CD.Map.map = { getCenter: () => ({ lng: CD.VIEW.center[0], lat: CD.VIEW.center[1] }), getZoom: () => 8, resize() { }, flyTo() { } };
       CD.Map.points = await CD.api.load('data/pontos.geojson', { features: [] });

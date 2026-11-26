@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartografias em Disputa — Baixo Tapajós</title>
-<meta name="description" content="WebGIS, dossiês e caderno sobre os conflitos socioambientais e as sobreposições ontológicas no Baixo Tapajós.">
+<meta name="description" content="WebGIS e dossiês sobre os conflitos socioambientais e as sobreposições ontológicas no Baixo Tapajós.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -60,7 +60,6 @@
     <button data-mode="ext"><svg class="i"><use href="#i-map"/></svg><span class="lbl">Mapa do extrativismo</span></button>
     <button data-mode="cos" class="on"><svg class="i"><use href="#i-globe"/></svg><span class="lbl">Mapa cosmológico</span></button>
     <button data-mode="dossie"><svg class="i"><use href="#i-anchor"/></svg><span class="lbl">Dossiês e narrativas</span></button>
-    <button data-mode="caderno"><svg class="i"><use href="#i-book"/></svg><span class="lbl">Caderno</span></button>
   </nav>
   <div class="tools">
     <span class="badge" id="editBadge">MODO EDIÇÃO</span>
@@ -147,18 +146,6 @@
 <!-- ======================= ATLAS ======================= -->
 <section class="view" id="dossieView"><nav id="dossieTabs"><a href="#dossie/narrativas" data-doc="narrativas">Narrativas</a><a href="#dossie/hidrovia" data-doc="hidrovia">Dossiê · Hidrovia em disputa</a><a href="#dossie/encantados" data-doc="encantados">Dossiê · Encantados e não humanos</a></nav><div id="dossieBody"><p class="dz-loading">Carregando o dossiê…</p></div></section>
 
-<section class="view" id="cadernoView">
-  <div id="cadBar">
-    <h2>Caderno · Cartografias em disputa</h2>
-    <button class="btn sm" id="cadThumbsBtn" title="Mostrar todas as páginas"><svg class="i"><use href="#i-layers"/></svg><span class="lbl">Páginas</span></button>
-    <button class="btn sm" id="cadZoom" title="Ampliar página"><svg class="i"><use href="#i-full"/></svg><span class="lbl">Ampliar</span></button>
-    <button class="btn icon" id="cadPrev" title="Página anterior (←)"><svg class="i"><use href="#i-left"/></svg></button>
-    <span id="cadCount">–</span>
-    <button class="btn icon" id="cadNext" title="Próxima página (→)"><svg class="i"><use href="#i-right"/></svg></button>
-  </div>
-  <div id="cadStage"><div id="cadBook"><div class="cad-page" id="cadL"></div><div class="cad-page" id="cadR"></div></div><div class="cad-hint">clique na página, arraste ou use ← →</div></div>
-  <div id="cadThumbs"></div>
-</section>
 <section class="view" id="atlasView">
   <div id="gallery" class="scroll">
     <header>
@@ -203,7 +190,6 @@
       <button class="btn primary" data-go="cos"><svg class="i"><use href="#i-globe"/></svg>Mapa cosmológico</button>
       <button class="btn" data-go="tour"><svg class="i"><use href="#i-route"/></svg>Percurso</button>
       <button class="btn" data-go="dossie"><svg class="i"><use href="#i-anchor"/></svg>Dossiês e narrativas</button>
-      <button class="btn" data-go="caderno"><svg class="i"><use href="#i-book"/></svg>Caderno</button>
     </div>
     <div class="credit">Alice Jales Bartholo de Oliveira · Trabalho Final de Graduação em Arquitetura e Urbanismo · orientação Prof. Dr. Paulo Roberto Carvalho Tavares</div>
   </div>
@@ -221,7 +207,6 @@
       <li><b>Mapas</b> — o <i>Mapa do extrativismo</i> reúne hidrovia das commodities, portos, estradas, Ferrogrão e desmatamento; o <i>Mapa cosmológico</i> reúne encantados, seres do rio, caminhos das comunidades, TI Borari, arqueologia e águas. Territórios aparecem nos dois. ligue e desligue camadas no painel à esquerda; segure o botão direito (ou Ctrl + arraste) para inclinar e girar a câmera sobre o relevo 3D; clique nas feições para ver os atributos.</li>
       <li><b>Narrativas</b> — os pontos coloridos abrem histórias com texto e imagens. O botão <i>Percurso</i> conduz por eles em sequência.</li>
       <li><b>Dossiês</b> — pesquisas sobre a hidrovia e sobre os encantados e seres não humanos, com mapas e diagramas.</li>
-      <li><b>Caderno</b> — o caderno do trabalho para folhear página por página.</li>
       <li><b>Editar</b> — com o servidor local ativo, ligue o modo edição para criar pontos no mapa e adicionar imagens. Tudo é salvo na pasta do projeto.</li>
     </ul>
     <h3>Fontes dos dados</h3>
@@ -240,7 +225,6 @@
 <script src="js/util.js"></script>
 <script src="js/map.js"></script>
 <script src="js/atlas.js"></script>
-<script src="js/caderno.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
