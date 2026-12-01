@@ -569,7 +569,8 @@ input[type=range]::-moz-range-thumb { background: var(--accent); border: 2px sol
 .intro-box .go .btn { border-radius: 0; background: #fff; }
 .intro-box .go .btn.primary { background: var(--accent); color: #fff; }
 .intro-box .credit { color: #fff; font-family: var(--font-ui); letter-spacing: 0; font-size: 12px; max-width: 560px; line-height: 1.5; opacity: .9; }
-/* título bordado (bordado à mão, digitalizado) */
+/* título da abertura em Arial */
+.intro-box h1.titulo-arial { font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; font-size: clamp(40px, 6.6vw, 96px); line-height: .95; margin: 12px 0 14px; }
 .intro-box h1.bordado-wrap { margin: 12px 0 14px; line-height: 0; font-size: 0; text-shadow: none; }
 .bordado { display: block; width: min(100%, 860px); height: auto; margin-left: -8px; filter: brightness(1.18) saturate(1.1) drop-shadow(2px 3px 2px rgba(3, 11, 31, .55)); }
 .intro-box .place.place-bordado { text-transform: uppercase; font-weight: 400; letter-spacing: .08em; font-size: clamp(15px, 1.9vw, 25px); color: #f6e7e2; margin-bottom: 30px; text-shadow: 1px 1px 0 rgba(0,0,0,.35); }
