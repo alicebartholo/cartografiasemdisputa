@@ -21,7 +21,7 @@ const AMBOS = ['ext', 'cos'];
 CD.LAYER_MAPAS = {
   pontos: AMBOS, ti: AMBOS, quilombos: AMBOS, comunidades: ['cos'], uc: AMBOS,
   hv_com: ['ext'], rodovia: ['ext'], portos: ['ext'], urb: ['ext'], desm_acum: ['ext'], queimadas: ['ext'],
-  en_lug: ['cos'], en_bord: ['cos'], bor_pts: ['cos'], bor_lim: ['cos'], arq: ['cos'], agua: AMBOS
+  en_lug: ['cos'], en_bord: ['cos'], bor_pts: [], bor_lim: ['cos'], arq: ['cos'], agua: AMBOS
 };
 // mapa de cada ponto narrativo: percurso primeiro, depois categoria
 CD.mapaDoPonto = p => p.percurso === 'hidrovia' ? 'ext' : p.percurso === 'encantados' ? 'cos' : (['capital', 'ruptura'].includes(p.categoria) ? 'ext' : 'cos');
