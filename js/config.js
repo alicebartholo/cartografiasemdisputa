@@ -19,7 +19,7 @@ CD.MAPAS = {
 };
 const AMBOS = ['ext', 'cos'];
 CD.LAYER_MAPAS = {
-  pontos: AMBOS, ti: AMBOS, quilombos: AMBOS, comunidades: AMBOS, uc: AMBOS,
+  pontos: AMBOS, ti: AMBOS, quilombos: AMBOS, comunidades: ['cos'], uc: AMBOS,
   hv_com: ['ext'], rodovia: ['ext'], portos: ['ext'], urb: ['ext'], desm_acum: ['ext'], queimadas: ['ext'],
   en_lug: ['cos'], en_bord: ['cos'], bor_pts: ['cos'], bor_lim: ['cos'], arq: ['cos'], agua: AMBOS
 };
