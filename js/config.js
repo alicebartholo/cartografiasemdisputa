@@ -84,16 +84,14 @@ CD.LAYERS = [
     desc: 'Lugares ligados aos encantados, aos mortos e aos animais do rio, com as ameaças associadas à hidrovia e a obras da mesma rota. Localizações aproximadas e indicativas: muitos lugares sagrados não devem ser expostos com precisão.',
     titulo: p => p.nome, info: p => [['Seres', p.ser], ['Ameaça', p.ameaca], ['Relato / dado', p.relato], ['Localização', p.precisao], ['Fontes', p.fonte], ['Link', p.url]] },
 
-  { id: 'en_bord', grupo: 'en', nome: 'Encantados bordados', sub: 'Cobra Grande (Lago Verde) · Mulher de Dourado (TI Bragança-Marituba)', arquivo: 'data/encantados_bordados.geojson', tipo: 'bordado', on: true,
-    obras: [
-      { src: 'media/encantado_cobra_grande.webp', coords: [[-54.9558, -2.4865], [-54.9502, -2.4865], [-54.9502, -2.5045], [-54.9558, -2.5045]] },
-      { src: 'media/encantado_mulher_dourado.webp', coords: [[-55.1007, -3.025], [-55.0893, -3.025], [-55.0893, -3.051], [-55.1007, -3.051]] }
-    ],
+  // os bordados vêm de data/fabulacoes.json (o mesmo arquivo da aba Arquivo › Fabulações especulativas)
+  { id: 'en_bord', grupo: 'en', nome: 'Encantados bordados', sub: 'fabulações especulativas · bordados georreferenciados', fab: 'data/fabulacoes.json', tipo: 'bordado', on: true,
+    obras: [],
     sw: { cor: '#e8b62c', forma: 'dot' },
     legenda: [['#e8b62c', 'Encantado bordado à mão, georreferenciado']],
     desc: 'Encantados da cartografia têxtil, bordados à mão e colocados no mapa onde vivem. A Cobra Grande está na divisa do Lago Verde com o Tapajós, em Alter do Chão. A Mulher de Dourado está na TI Munduruku Bragança-Marituba. As posições de lugares sagrados são indicativas.',
     titulo: p => p.nome,
-    corpo: p => p.tipo === 'encantado' ? `<p class="bor-tipo" style="background:#b8860b">Encantado</p><h3 class="bor-h">${CD.esc(p.lugar || '')}</h3><p class="bor-txt">${CD.esc(p.texto || '')}</p>` : `<p class="bor-txt">${CD.esc(p.descricao || '')}</p>`,
+    corpo: p => p.tipo === 'encantado' ? `<p class="bor-tipo" style="background:#b8860b">${CD.esc(p.categoria || 'Encantado')}</p><h3 class="bor-h">${CD.esc(p.lugar || '')}</h3><p class="bor-txt">${CD.esc(p.texto || '')}</p>${p.id ? `<div class="story-actions"><a class="btn sm primary" href="#dossie/fabulacoes/${encodeURIComponent(p.id)}">Ver o bordado em Fabulações especulativas</a></div>` : ''}` : `<p class="bor-txt">${CD.esc(p.descricao || '')}</p>`,
     info: p => [['Localização', p.precisao], ['Fonte', p.fonte]] },
 
   // ---------------- TI Borari (Relatório de Autodemarcação, NEPES-UFOPA 2025)
@@ -271,3 +269,6 @@ CD.LOADERS.queimadas = async function (d) {
   if (mes.status === 'fulfilled' && mes.value && mes.value.fc.features.length) partes.push('mês: ' + mes.value.resumo);
   return { fc: { type: 'FeatureCollection', features: feats }, resumo: partes.join(' · ') };
 };
+
+// fabulações especulativas: bordados e narrativas têxteis (imagem + texto; com "coords" aparecem no mapa cosmológico)
+CD.loadFab = () => CD._fab || (CD._fab = fetch('data/fabulacoes.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));

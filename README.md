@@ -105,3 +105,18 @@ Imagens usadas: fotografias do caderno (consideradas da autora — confirme), ma
 - Diagramas e gráficos (SVG dentro do HTML, com informação ao passar o mouse e tabela de dados): portos 2013 × 2023, fluxo do grão, corte do canal, carga em Miritituba, calendário do rio, corte cosmológico (céu, terra, fundo), protocolos × encantados, status do tucuxi e do boto, estimativas de golfinhos no Tapajós.
 - Esquemas e calendários são interpretativos e fora de escala; as datas aproximadas estão indicadas nas legendas.
 
+
+## Fabulações especulativas (Arquivo › Fabulações especulativas)
+
+Os bordados dos encantados e as narrativas têxteis ficam em `data/fabulacoes.json`; as imagens escaneadas vão em `media/` (de preferência `.webp` ou `.png` com fundo transparente). Cada peça é um bloco:
+
+```json
+{ "id": "cobra-grande", "titulo": "Cobra Grande", "tipo": "Encantado",
+  "lugar": "Divisa do Lago Verde com o Rio Tapajós · Alter do Chão",
+  "imagem": "media/encantado_cobra_grande.webp",
+  "texto": "Texto explicativo (parágrafos separados por uma linha em branco).",
+  "precisao": "Posição indicativa.", "fonte": "Fonte do relato; bordado de Alice J. Bartholo de Oliveira",
+  "mapa": "cos", "coords": [[oeste, norte], [leste, norte], [leste, sul], [oeste, sul]] }
+```
+
+Com `coords` (os quatro cantos da imagem, em graus: canto superior esquerdo, superior direito, inferior direito, inferior esquerdo), o bordado aparece georreferenciado no mapa cosmológico, na camada "Encantados bordados", e a ficha no mapa leva à página da peça. Sem `coords`, a peça aparece só na aba Fabulações (narrativas têxteis sem lugar).

@@ -25,6 +25,7 @@
     $$('#dossieTabs a').forEach(x => x.classList.toggle('on', x.dataset.doc === doc));
     const box = $('#dossieBody');
     if (doc === 'narrativas') { await renderNarrativas(box); bindDz(box); return; }
+    if (doc === 'fabulacoes') { await renderFabulacoes(box, App.fabFocus); bindDz(box); return; }
     if (!dzCache[doc]) {
       box.innerHTML = '<p class="dz-loading">Carregando o dossiê…</p>';
       try { const r = await fetch('dossie/' + doc + '.html', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); dzCache[doc] = await r.text(); }
@@ -32,6 +33,36 @@
     }
     if (box.dataset.doc !== doc) { box.innerHTML = dzCache[doc]; box.dataset.doc = doc; $('#dossieView').scrollTop = 0; }
     bindDz(box);
+  }
+  /* Fabulações especulativas: bordados dos encantados e narrativas têxteis (data/fabulacoes.json) */
+  async function renderFabulacoes(box, focus) {
+    if (box.dataset.doc !== 'fabulacoes') {
+      box.innerHTML = '<p class="dz-loading">Carregando as fabulações…</p>';
+      let list;
+      try { list = await CD.loadFab(); } catch (e) { box.innerHTML = '<p class="dz-loading">Não foi possível carregar as fabulações.</p>'; return; }
+      const e = CD.esc;
+      box.innerHTML = `<div class="dz fab"><header class="dz-head"><p class="dz-kicker">arquivo · fabulações especulativas</p><h1>Fabulações <span>especulativas</span></h1>
+        <p class="dz-lead">Bordados dos encantados e narrativas têxteis feitos à mão a partir das histórias do Baixo Tapajós. Cada peça é uma fabulação: não um registro etnográfico, mas uma forma de dar corpo, linha e lugar ao que o mapa oficial não desenha. As peças com lugar aparecem também no mapa cosmológico.</p>
+        <nav class="nv-nav">${list.map(x => `<a href="#dossie/fabulacoes/${encodeURIComponent(x.id)}">${e(x.titulo)}</a>`).join('')}</nav></header>
+        ${list.map(x => `<article class="fab-item" id="fab-${e(x.id)}">
+          <figure class="fab-img"><button class="fab-zoom" data-fab-img="${e(x.imagem)}" data-fab-cap="${e(x.titulo)}" title="Ampliar o bordado"><img src="${e(x.imagem)}" alt="Bordado: ${e(x.titulo)}" loading="lazy"></button></figure>
+          <div class="fab-txt"><p class="bor-tipo" style="background:#b8860b">${e(x.tipo || 'Fabulação')}</p>
+            <h2>${e(x.titulo)}</h2>${x.lugar ? `<p class="fab-lugar">${e(x.lugar)}</p>` : ''}
+            ${(x.texto || '').split(/\n\s*\n/).map(t => `<p>${e(t)}</p>`).join('')}
+            ${x.precisao ? `<p class="fab-meta"><b>Localização</b> ${e(x.precisao)}</p>` : ''}
+            ${x.fonte ? `<p class="fab-meta"><b>Fonte</b> ${e(x.fonte)}</p>` : ''}
+            <div class="nv-act">${x.coords ? `<a class="btn sm primary" href="#fabulacao/${encodeURIComponent(x.id)}">Ver no mapa cosmológico</a>` : ''}<button class="btn sm" data-fab-img="${e(x.imagem)}" data-fab-cap="${e(x.titulo)}">Ampliar o bordado</button></div>
+          </div></article>`).join('')}</div>`;
+      box.dataset.doc = 'fabulacoes';
+      box.querySelectorAll('[data-fab-img]').forEach(b => b.onclick = () => CD.lightbox(b.dataset.fabImg, b.dataset.fabCap));
+      box.querySelectorAll('.nv-nav a').forEach(a => a.onclick = ev => { ev.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); scrollFab(a.getAttribute('href').split('/').pop()); });
+    }
+    if (focus) setTimeout(() => scrollFab(focus), 60); else $('#dossieView').scrollTop = 0;
+  }
+  function scrollFab(id) {
+    const el = document.getElementById('fab-' + decodeURIComponent(id)); if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
   }
   /* meta-aba: as narrativas para ler em sequência, separadas pelos dois mapas */
   async function renderNarrativas(box) {
@@ -77,7 +108,7 @@
       const t = ev.target.closest('[data-tour]'); if (t) { ev.preventDefault(); App.startTour(t.dataset.tour); return; }
       const aEl = ev.target.closest('a[href^="#"]'); if (!aEl) return;
       const h = aEl.getAttribute('href');
-      if (h.startsWith('#mapa') || h.startsWith('#dossie') || h.startsWith('#extrativismo') || h.startsWith('#cosmologia')) return; // navega normalmente
+      if (h.startsWith('#mapa') || h.startsWith('#fabulacao') || h.startsWith('#dossie') || h.startsWith('#extrativismo') || h.startsWith('#cosmologia')) return; // navega normalmente
       ev.preventDefault(); const el = box.querySelector(h); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
@@ -110,7 +141,13 @@
       else if (CD.Atlas.cur) CD.Atlas.close();
     } else if (m === 'dossie') {
       App.dzDoc = id || App.dzDoc || 'narrativas';
+      App.fabFocus = id === 'fabulacoes' ? hs : null;
       App.setMode('dossie', false);
+    } else if (m === 'fabulacao') {
+      await App.mapReady;
+      App.setMode('cos', false);
+      history.replaceState(null, '', '#' + CD.MAPAS.cos.hash);
+      setTimeout(() => CD.Map.showFab(id), 250);
     } else if (m === 'caderno') {
       App.setMode('caderno', false);
       CD.Caderno.open(+id || 0);

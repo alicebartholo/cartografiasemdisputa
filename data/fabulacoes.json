@@ -1,0 +1,60 @@
+[
+ {
+  "id": "cobra-grande",
+  "titulo": "Cobra Grande",
+  "tipo": "Encantado",
+  "lugar": "Divisa do Lago Verde com o Rio Tapajós · Alter do Chão (TI Borari)",
+  "imagem": "media/encantado_cobra_grande.webp",
+  "texto": "Segundo os antigos de Alter do Chão, a cobra grande que vive debaixo do Lago Verde mede cerca de dois mil metros. Ela se estende entre a Serra Piroca e a igreja da vila, com a cabeça debaixo do pé da santa, Nossa Senhora da Saúde. Seu corpo atravessa a ponta de areia da Ilha do Amor por um túnel subaquático, que os botos ainda usam para passar do Tapajós para o Lago Verde e de volta. Em outra narrativa, a cobra é Norato (Noratinho), que pediu a um curador para ser desencantado. A agência da cobra explica marcas da paisagem e faz do lugar um “lugar respeitado”.",
+  "precisao": "Bordado posicionado sobre a vila e a Ilha do Amor, com a cabeça junto à igreja; a escala (cerca de 2 km) segue o relato. Lugar sagrado: posição indicativa.",
+  "fonte": "Tese “Os verdadeiros donos da terra: paisagem e transformação no Baixo Tapajós” (p. 249–250); bordado de Alice J. Bartholo de Oliveira",
+  "mapa": "cos",
+  "coords": [
+   [
+    -54.9558,
+    -2.4865
+   ],
+   [
+    -54.9502,
+    -2.4865
+   ],
+   [
+    -54.9502,
+    -2.5045
+   ],
+   [
+    -54.9558,
+    -2.5045
+   ]
+  ]
+ },
+ {
+  "id": "mulher-de-dourado",
+  "titulo": "Mulher de Dourado",
+  "tipo": "Encantado",
+  "lugar": "TI Bragança-Marituba (Munduruku) · Belterra",
+  "imagem": "media/encantado_mulher_dourado.webp",
+  "texto": "Encantada da Terra Indígena Bragança-Marituba, do povo Munduruku, no Baixo Tapajós. Bordada com fio dourado, cabelos longos de linha preta e corpo de escamas em rede, aparece na cartografia têxtil dentro do contorno da TI, perto da beira do rio.",
+  "precisao": "Bordado posicionado dentro da TI, na faixa próxima ao Rio Tapajós, como na cartografia têxtil. Lugar sagrado: posição indicativa.",
+  "fonte": "Cartografia têxtil e bordado de Alice J. Bartholo de Oliveira",
+  "mapa": "cos",
+  "coords": [
+   [
+    -55.1007,
+    -3.025
+   ],
+   [
+    -55.0893,
+    -3.025
+   ],
+   [
+    -55.0893,
+    -3.051
+   ],
+   [
+    -55.1007,
+    -3.051
+   ]
+  ]
+ }
+]

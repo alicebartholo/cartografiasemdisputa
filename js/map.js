@@ -120,6 +120,19 @@
   }
   function addLayer(d) {
     const map = M.map;
+    if (d.fab && !d._fab) {   // camada montada a partir de data/fabulacoes.json
+      if (d._fabLoading) return; d._fabLoading = true;
+      CD.loadFab().then(list => {
+        const g = list.filter(x => Array.isArray(x.coords) && x.coords.length === 4 && (x.mapa || 'cos') === 'cos');
+        d.obras = g.map(x => ({ src: x.imagem, coords: x.coords }));
+        d.arquivo = { type: 'FeatureCollection', features: g.map((x, i) => ({ type: 'Feature',
+          properties: { tipo: 'encantado', obra: i, id: x.id, nome: x.titulo, categoria: x.tipo, lugar: x.lugar, texto: x.texto, precisao: x.precisao, fonte: x.fonte },
+          geometry: { type: 'Polygon', coordinates: [[...x.coords, x.coords[0]]] } })) };
+        d._fab = list; d._fabLoading = false;
+        if (d.on && inMapa(d)) addLayer(d);
+      }).catch(e => { d._fabLoading = false; console.warn('fabulações', e); });
+      return;
+    }
     if (map.getLayer(layerIds(d)[0])) { setVis(d, true); return; }
     const card = $(`.layer[data-id="${d.id}"]`); card && card.classList.add('loading');
     if (!map.getSource(d.id)) map.addSource(d.id, { type: 'geojson', data: d.ao_vivo ? { type: 'FeatureCollection', features: [] } : d.arquivo, generateId: true });
@@ -379,6 +392,18 @@
       M.showFeature(d, f.properties, e.lngLat);
     });
   }
+  // centraliza um bordado das fabulações no mapa e abre a ficha
+  M.showFab = function (id) {
+    const d = def('en_bord'); if (!d) return;
+    const go = () => {
+      const f = (d.arquivo.features || []).find(x => x.properties.id === id); if (!f) return;
+      const c = f.geometry.coordinates[0], xs = c.map(p => p[0]), ys = c.map(p => p[1]);
+      M.map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: { top: 80, bottom: 80, left: 80, right: 460 }, maxZoom: 14.5, duration: 1600, pitch: 0 });
+      M.showFeature(d, f.properties, null);
+    };
+    if (!d.on) { d.on = true; const c = $(`.layer[data-id="en_bord"]`); if (c) { c.classList.add('on'); const cb = $('input[type=checkbox]', c); if (cb) cb.checked = true; } }
+    if (d._fab) { setVis(d, true); go(); } else { setVis(d, true); CD.loadFab().then(() => setTimeout(go, 300)); }
+  };
   M.showFeature = function (d, p, lngLat) {
     const rows = d.info ? d.info(p).filter(r => r[1] != null && r[1] !== '' && r[1] !== 'None') : [];
     const near = lngLat ? nearestPoint(lngLat) : null;
