@@ -720,7 +720,15 @@ input[type=range]::-moz-range-thumb { background: var(--accent); border: 2px sol
 #cadBar h2 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 17px; margin: 0 auto 0 0; color: var(--accent); letter-spacing: .01em; }
 #cadBar .btn { border-radius: 0; background: #fff; }
 #cadCount { font-family: var(--font-mono); font-size: 13px; min-width: 90px; text-align: center; }
-#cadStage { position: relative; flex: 1 1 auto; display: grid; place-items: center; overflow: hidden; touch-action: pan-y; user-select: none; }
+#cadStage { position: relative; flex: 1 1 auto; display: grid; place-items: center; overflow: hidden; touch-action: none; user-select: none; cursor: pointer; }
+#cadZoomWrap { transform-origin: center center; }
+#cadernoView.zoomed #cadStage { cursor: grab; }
+#cadernoView.zoomed #cadStage:active { cursor: grabbing; }
+#cadernoView.zoomed .cad-hint { display: none; }
+.cad-zoom { display: inline-flex; align-items: center; gap: 0; border: 2px solid #111; }
+.cad-zoom .btn { border: 0 !important; box-shadow: none; min-width: 34px; font-size: 18px; line-height: 1; font-weight: 700; }
+.cad-zoom #cadZoomPct { font-family: var(--font-mono); font-size: 12px; min-width: 58px; border-left: 1px solid #111 !important; border-right: 1px solid #111 !important; }
+.cad-zoom .btn:disabled { opacity: .35; }
 #cadBook { position: relative; perspective: 2600px; transition: transform .5s ease; filter: drop-shadow(0 18px 28px rgba(0,0,0,.45)); }
 #cadBook.cover { transform: translateX(-25%); }
 #cadBook.back { transform: translateX(25%); }
