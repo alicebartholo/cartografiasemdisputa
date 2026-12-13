@@ -61,6 +61,7 @@
     <button data-mode="cos" class="on"><svg class="i"><use href="#i-globe"/></svg><span class="lbl">Mapa cosmológico</span></button>
     <button data-mode="dossie"><svg class="i"><use href="#i-anchor"/></svg><span class="lbl">Arquivo</span></button>
     <button data-mode="caderno"><svg class="i"><use href="#i-book"/></svg><span class="lbl">Caderno</span></button>
+    <button data-mode="poster"><svg class="i"><use href="#i-layers"/></svg><span class="lbl">Pôster A0</span></button>
   </nav>
   <div class="tools">
     <span class="badge" id="editBadge">MODO EDIÇÃO</span>
@@ -164,6 +165,19 @@
   <div id="cadThumbs"></div>
 </section>
 
+<section class="view" id="posterView">
+  <div id="posBar">
+    <h2>Pôster A0 · Cartografias em disputa: extrativismo no Baixo Tapajós</h2>
+    <div class="cad-zoom" role="group" aria-label="Zoom">
+      <button class="btn icon" id="posZoomOut" title="Diminuir (−)" aria-label="Diminuir zoom">−</button>
+      <button class="btn sm" id="posZoomPct" title="Ver o pôster inteiro (0)">100%</button>
+      <button class="btn icon" id="posZoomIn" title="Ampliar (+)" aria-label="Ampliar zoom">+</button>
+    </div>
+    <a class="btn sm" id="posAlta" href="mapa/a0_alta.webp" target="_blank" rel="noopener" title="Abrir a imagem em alta resolução numa nova aba"><svg class="i"><use href="#i-full"/></svg><span class="lbl">Alta resolução</span></a>
+  </div>
+  <div id="posStage"><div id="posWrap"><img id="posImg" alt="Pôster A0 Cartografias em disputa: mapa do extrativismo, das ameaças e das resistências no Baixo Tapajós, com corte batimétrico do rio, legenda, notas e mapas de situação" draggable="false" decoding="async"></div><div class="cad-hint">roda do mouse, pinça ou duplo clique para ampliar · arraste para mover</div><div class="pos-load">carregando alta resolução…</div></div>
+</section>
+
 <section class="view" id="atlasView">
   <div id="gallery" class="scroll">
     <header>
@@ -209,6 +223,7 @@
       <button class="btn" data-go="tour"><svg class="i"><use href="#i-route"/></svg>Percurso</button>
       <button class="btn" data-go="dossie"><svg class="i"><use href="#i-anchor"/></svg>Arquivo</button>
       <button class="btn" data-go="caderno"><svg class="i"><use href="#i-book"/></svg>Caderno</button>
+      <button class="btn" data-go="poster"><svg class="i"><use href="#i-layers"/></svg>Pôster A0</button>
     </div>
     <div class="credit">Alice Jales Bartholo de Oliveira · Trabalho Final de Graduação em Arquitetura e Urbanismo · orientação Prof. Dr. Paulo Roberto Carvalho Tavares</div>
   </div>
@@ -227,6 +242,7 @@
       <li><b>Narrativas</b> — os pontos coloridos abrem histórias com texto e imagens. O botão <i>Percurso</i> conduz por eles em sequência.</li>
       <li><b>Arquivo</b> — as narrativas, as fabulações especulativas (bordados dos encantados e narrativas têxteis, com seus textos) e os dossiês de pesquisa sobre a hidrovia e sobre os encantados e seres não humanos.</li>
       <li><b>Caderno</b> — o caderno do trabalho para folhear página por página, com zoom (roda do mouse, pinça ou duplo clique) para ler os detalhes.</li>
+      <li><b>Pôster A0</b> — o mapa impresso do extrativismo e das resistências no Baixo Tapajós (841 × 1189 mm), com o corte batimétrico do rio, as ameaças e conflitos numerados e os sítios arqueológicos do IPHAN; amplie para ler as notas e a legenda.</li>
       <li><b>Editar</b> — com o servidor local ativo, ligue o modo edição para criar pontos no mapa e adicionar imagens. Tudo é salvo na pasta do projeto.</li>
     </ul>
     <h3>Fontes dos dados</h3>
@@ -246,6 +262,7 @@
 <script src="js/map.js"></script>
 <script src="js/atlas.js"></script>
 <script src="js/caderno.js"></script>
+<script src="js/poster.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
