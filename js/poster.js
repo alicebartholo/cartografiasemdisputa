@@ -25,9 +25,11 @@
     if (Z.s > 1.3 && !hiDone) {
       hiDone = true; const t = new Image();
       $('#posterView').classList.add('loading');
-      t.onload = () => { img.src = HI; $('#posterView').classList.remove('loading'); };
-      t.onerror = () => $('#posterView').classList.remove('loading');
-      t.src = HI;
+      // a alta resolução entra por cima da prévia só depois de decodificada (sem piscar em branco)
+      t.className = 'pos-hi'; t.alt = ''; t.draggable = false; t.src = HI;
+      const done = () => $('#posterView').classList.remove('loading');
+      (t.decode ? t.decode() : new Promise((ok, no) => { t.onload = ok; t.onerror = no; }))
+        .then(() => { wrap.appendChild(t); requestAnimationFrame(() => t.classList.add('on')); done(); }).catch(done);
     }
   }
   function zoomAt(ns, cx, cy, anim) {
