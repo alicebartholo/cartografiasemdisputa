@@ -139,11 +139,11 @@ CD.LAYERS = [
     titulo: p => 'Área urbanizada — ' + (p.nome || ''), info: p => [['UF', p.uf], ['Densidade', p.densidade], ['Porte', p.categoria]] },
 
   // ---------------- memória
-  { id: 'arq', grupo: 'mem', nome: 'Sítios arqueológicos', sub: 'IPHAN — 546 sítios · mapa de calor', arquivo: 'data/arqueologia.geojson', tipo: 'calor', on: true,
+  { id: 'arq', grupo: 'mem', nome: 'Sítios arqueológicos', sub: 'IPHAN — 546 sítios', arquivo: 'data/arqueologia.geojson', tipo: 'circle', on: true, raio: 3.6,
     corExpr: ['match', ['get', 'classificacao'], 'Pré-colonial', '#f0b35e', 'Pré-colonial e Histórico', '#e58f4a', 'Histórico', '#c9c3b5', '#a9876a'],
-    sw: { cor: '#e8503a', forma: 'dot' },
-    legenda: [['#fde0d6', 'Poucos sítios'], ['#f4927a', ''], ['#e0412c', ''], ['#9e0f12', 'Maior concentração de sítios'], ['#f0b35e', '● De perto (zoom), cada sítio aparece como ponto: clique para ver a ficha']],
-    desc: 'Cadastro Nacional de Sítios Arqueológicos (IPHAN), mostrado como mapa de calor: quanto mais escuro o vermelho, maior a concentração de sítios. Ao aproximar o mapa, os sítios aparecem um a um. Terra preta, cerâmica tapajônica e assentamentos de longa duração revelam séculos de manejo do território.',
+    sw: { cor: '#e58f4a', forma: 'dot' },
+    legenda: [['#f0b35e', 'Pré-colonial'], ['#e58f4a', 'Pré-colonial e histórico'], ['#c9c3b5', 'Histórico'], ['#a9876a', 'Sem classificação']],
+    desc: 'Cadastro Nacional de Sítios Arqueológicos (IPHAN): cada ponto é um sítio, colorido pela classificação. Clique para ver a ficha. Terra preta, cerâmica tapajônica e assentamentos de longa duração revelam séculos de manejo do território.',
     titulo: p => p.nome || 'Sítio arqueológico', info: p => [['Código IPHAN', p.codigo], ['Natureza', p.natureza], ['Classificação', p.classificacao], ['Síntese', p.sintese], ['Cadastro', p.data]] },
 
   // ---------------- águas
