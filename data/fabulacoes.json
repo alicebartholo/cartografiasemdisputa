@@ -56,5 +56,52 @@
     -3.051
    ]
   ]
+ },
+ {
+  "id": "boto-cor-de-rosa",
+  "titulo": "Boto cor-de-rosa",
+  "tipo": "Encantado",
+  "lugar": "Rio Tapajós e Lago Verde · Alter do Chão",
+  "imagem": "media/bordado_boto_cor_de_rosa.webp",
+  "texto": "Na cosmologia das populações do Baixo Amazonas, o boto é o indicador do potencial de transformação: animal do rio, bicho e encantado ao mesmo tempo. Em Alter do Chão, conta-se que os botos atravessam do Tapajós para o Lago Verde por um túnel sob a ponta de areia da Ilha do Amor. Nas narrativas, o boto sobe à superfície em forma de homem, perfumado, e pode “malinar” quem passa na beira no tempo em que não se deve ir ao rio; é o pajé quem diagnostica e cura.\n\nO bordado veste o boto com o corpo de gente: um ser entre dois mundos, que lembra que o rio também é morada.",
+  "fonte": "Tese “Os verdadeiros donos da terra: paisagem e transformação no Baixo Tapajós” (p. 249–250, 266–267); Vasconcelos e Süssekind, “Transformações do boto na Amazônia” (2020); Bordado de Alice J. Bartholo de Oliveira"
+ },
+ {
+  "id": "cidade-da-floresta",
+  "titulo": "Cidade da floresta",
+  "tipo": "Narrativa têxtil · fitotipia",
+  "imagem": "media/bordado_cidade_floresta.webp",
+  "texto": "Debaixo dos rios e igarapés existe o Encante, uma cidade enorme, rica e organizada, análoga às cidades da superfície, onde vivem os encantados, mestres e antigos pajés. O que os humanos veem como cidade é, do ponto de vista de seus habitantes, uma aldeia; o fundo e a mata são os domínios desses seres.\n\nAs palavras CIDADE e FLORESTA foram impressas por fitotipia em folhas secas e costuradas à mão: a cidade encantada não está separada da floresta, ela é feita dela.",
+  "fonte": "Tese “Os verdadeiros donos da terra” (p. 233, 269–272); Bordado de Alice J. Bartholo de Oliveira"
+ },
+ {
+  "id": "matinta-pereira",
+  "titulo": "Matinta Pereira",
+  "tipo": "Encantado",
+  "imagem": "media/bordado_matinta_pereira.webp",
+  "texto": "Na tradição amazônica, a Matinta Pereira é um pássaro da noite cujo assobio agudo atravessa as casas; dizem que é gente que vira bicho e que, no dia seguinte, volta para cobrar o tabaco ou o café prometido a quem ouviu seu canto.\n\nO bordado junta asas de casca e fios escuros num ser meio ave, meio mamífero: uma fabulação sobre os bichos que guardam a mata e lembram que nem todo som da floresta é de quem se vê.",
+  "fonte": "Bordado de Alice J. Bartholo de Oliveira"
+ },
+ {
+  "id": "muiraquita",
+  "titulo": "Muiraquitã",
+  "tipo": "Fabulação · arqueologia",
+  "lugar": "Região de Santarém · Baixo Tapajós",
+  "imagem": "media/bordado_muiraquita.webp",
+  "texto": "Os muiraquitãs são pequenas pedras verdes em forma de sapo ou rã, com furos laterais para serem usadas como pingente. A principal área de produção parece ter sido a região de Santarém, habitada pelos povos tapajós, e peças ligadas à sua fabricação aparecem no Sítio Porto, hoje sob o terminal da Cargill. Circulavam em redes de troca que ligavam a Amazônia ao Caribe e são lidas como símbolos de prestígio e poder.\n\nBordado em linha verde, o muiraquitã volta à superfície como memória de uma ocupação de milhares de anos que a ficção do vazio demográfico tenta apagar.",
+  "fonte": "Navarro et al., “O muiraquitã da estearia da Boca do Rio” (Bol. Mus. Para. Emílio Goeldi, 2017); Bordado de Alice J. Bartholo de Oliveira"
+ },
+ {
+  "id": "seres-da-floresta",
+  "titulo": "Seres da floresta",
+  "tipo": "Narrativa têxtil · bordado sobre folhas",
+  "imagem": "media/bordado_seres_floresta_1.webp",
+  "imagens": [
+   "media/bordado_seres_floresta_1.webp",
+   "media/bordado_seres_floresta_2.webp",
+   "media/bordado_seres_floresta_3.webp"
+  ],
+  "texto": "Três folhas da mata, costuradas nas bordas e bordadas com linha vermelha, recebem figuras que lembram gravuras rupestres: corpos de gente e de bicho que não se separam. A terceira folha, por fitotipia, guarda só a sombra da planta.\n\nPara as comunidades do Baixo Tapajós, a mata tem donos e mães: seres que tomam conta de um igarapé, de uma ponta ou de um trecho de floresta e com quem é preciso pedir licença. A série fabula esses seres sobre a própria matéria da floresta.",
+  "fonte": "Tese “Os verdadeiros donos da terra” (p. 232–233, 253); Bordado de Alice J. Bartholo de Oliveira"
  }
 ]

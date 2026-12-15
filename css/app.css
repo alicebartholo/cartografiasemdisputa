@@ -886,3 +886,27 @@ body[data-mapa="cos"] #mapaTitulo b { color: #2f4fa8; }
 .pos-load { position: absolute; top: 12px; right: 14px; font: 12px var(--font-mono); background: rgba(0,0,0,.6); padding: 4px 8px; display: none; }
 #posterView.loading .pos-load { display: block; }
 @media (max-width: 760px) { #posBar { gap: 6px; padding: 8px 10px; } #posBar h2 { display: none; } #posBar .lbl { display: none; } #posBar .cad-zoom { margin-right: auto; } }
+
+/* ===== Arquivo: subnavegação comum (narrativas e fabulações · dossiês · caderno · mapa físico) ===== */
+#arqNav { position: fixed; top: var(--top); left: 0; right: 0; height: 46px; z-index: 45; display: none; justify-content: center; align-items: stretch; background: #fff; border-bottom: 2px solid #0a0a0a; overflow-x: auto; scrollbar-width: none; }
+#arqNav::-webkit-scrollbar { display: none; }
+body.arq #arqNav { display: flex; }
+#arqNav a { display: flex; align-items: center; white-space: nowrap; font-family: var(--font-mono); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--navy); text-decoration: none; padding: 0 22px; border-right: 1px solid #0a0a0a; }
+#arqNav a:first-child { border-left: 1px solid #0a0a0a; }
+#arqNav a.on { background: var(--navy); color: #fff; }
+#arqNav a:hover:not(.on) { background: var(--hl); }
+body.arq #dossieView, body.arq #cadernoView, body.arq #posterView { top: calc(var(--top) + 46px); }
+body.arq .nv-leitura { top: calc(var(--top) + 46px); }
+@media (max-width: 760px) { #arqNav { justify-content: flex-start; } #arqNav a { padding: 0 14px; font-size: 11px; } }
+.dz-wrap { scroll-margin-top: 10px; }
+.dz-wrap + .dz-wrap { border-top: 6px solid #0a0a0a; margin-top: 40px; }
+.dz-intro .dz-head { padding-bottom: 10px; }
+.fab-img.multi { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: center; }
+.fab-img.multi img { max-height: 46vh; }
+.nv-sec.fab > .dz-lead { max-width: 820px; }
+.dz-intro .nv-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.dz-intro .nv-nav a { font: 700 13px var(--font-mono); color: #111; border: 2px solid #111; padding: 6px 12px; text-decoration: none; text-transform: uppercase; }
+.dz-intro .nv-nav a:hover { background: #111; color: #fff; }
+
+/* percurso retirado do site */
+[data-tour], #tourBar, .tour-wrap { display: none !important; }

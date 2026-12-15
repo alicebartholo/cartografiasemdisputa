@@ -60,13 +60,9 @@
     <button data-mode="ext"><svg class="i"><use href="#i-map"/></svg><span class="lbl">Mapa do extrativismo</span></button>
     <button data-mode="cos" class="on"><svg class="i"><use href="#i-globe"/></svg><span class="lbl">Mapa cosmológico</span></button>
     <button data-mode="dossie"><svg class="i"><use href="#i-anchor"/></svg><span class="lbl">Arquivo</span></button>
-    <button data-mode="caderno"><svg class="i"><use href="#i-book"/></svg><span class="lbl">Caderno</span></button>
-    <button data-mode="poster"><svg class="i"><use href="#i-layers"/></svg><span class="lbl">Pôster A0</span></button>
   </nav>
   <div class="tools">
     <span class="badge" id="editBadge">MODO EDIÇÃO</span>
-    <div class="tour-wrap"><button class="btn" id="btnTour" title="Percursos narrativos"><svg class="i"><use href="#i-route"/></svg><span class="lbl">Percurso</span></button>
-      <div id="tourMenu"><button data-route="principal"><b>Cartografias em disputa</b><small>13 pontos · do encontro das águas ao Fundo</small></button><button data-route="hidrovia"><b>Hidrovia em disputa</b><small>11 pontos · pesquisa 2026</small></button><button data-route="encantados"><b>Encantados e não humanos</b><small>9 pontos · pesquisa 2026</small></button></div></div>
     <button class="btn" id="btnEdit" title="Adicionar e editar pontos e hotspots"><svg class="i"><use href="#i-edit"/></svg><span class="lbl">Editar</span></button>
     <button class="btn icon" id="btnAbout" title="Sobre o projeto"><svg class="i"><use href="#i-info"/></svg></button>
   </div>
@@ -146,7 +142,8 @@
 </section>
 
 <!-- ======================= ATLAS ======================= -->
-<section class="view" id="dossieView"><nav id="dossieTabs"><a href="#dossie/narrativas" data-doc="narrativas">Narrativas</a><a href="#dossie/fabulacoes" data-doc="fabulacoes">Fabulações especulativas</a><a href="#dossie/hidrovia" data-doc="hidrovia">Dossiê · Hidrovia em disputa</a><a href="#dossie/encantados" data-doc="encantados">Dossiê · Encantados e não humanos</a></nav><div id="dossieBody"><p class="dz-loading">Carregando o dossiê…</p></div></section>
+<nav id="arqNav"><a href="#dossie/narrativas" data-arq="narrativas">Narrativas e fabulações</a><a href="#dossie/dossies" data-arq="dossies">Dossiês</a><a href="#caderno" data-arq="caderno">Caderno</a><a href="#poster" data-arq="poster">Mapa físico</a></nav>
+<section class="view" id="dossieView"><div id="dossieBody"><p class="dz-loading">Carregando o dossiê…</p></div></section>
 
 <section class="view" id="cadernoView">
   <div id="cadBar">
@@ -167,15 +164,15 @@
 
 <section class="view" id="posterView">
   <div id="posBar">
-    <h2>Pôster A0 · Cartografias em disputa: extrativismo no Baixo Tapajós</h2>
+    <h2>Mapa físico · A0 · Cartografias em disputa: extrativismo no Baixo Tapajós</h2>
     <div class="cad-zoom" role="group" aria-label="Zoom">
       <button class="btn icon" id="posZoomOut" title="Diminuir (−)" aria-label="Diminuir zoom">−</button>
-      <button class="btn sm" id="posZoomPct" title="Ver o pôster inteiro (0)">100%</button>
+      <button class="btn sm" id="posZoomPct" title="Ver o mapa inteiro (0)">100%</button>
       <button class="btn icon" id="posZoomIn" title="Ampliar (+)" aria-label="Ampliar zoom">+</button>
     </div>
     <a class="btn sm" id="posAlta" href="mapa/a0_alta.webp" target="_blank" rel="noopener" title="Abrir a imagem em alta resolução numa nova aba"><svg class="i"><use href="#i-full"/></svg><span class="lbl">Alta resolução</span></a>
   </div>
-  <div id="posStage"><div id="posWrap"><img id="posImg" alt="Pôster A0 Cartografias em disputa: mapa do extrativismo, das ameaças e das resistências no Baixo Tapajós, com corte batimétrico do rio, legenda, notas e mapas de situação" draggable="false" decoding="async"></div><div class="cad-hint">roda do mouse, pinça ou duplo clique para ampliar · arraste para mover</div><div class="pos-load">carregando alta resolução…</div></div>
+  <div id="posStage"><div id="posWrap"><img id="posImg" alt="Mapa físico A0 Cartografias em disputa: mapa do extrativismo, das ameaças e das resistências no Baixo Tapajós, com corte batimétrico do rio, legenda, notas e mapas de situação" draggable="false" decoding="async"></div><div class="cad-hint">roda do mouse, pinça ou duplo clique para ampliar · arraste para mover</div><div class="pos-load">carregando alta resolução…</div></div>
 </section>
 
 <section class="view" id="atlasView">
@@ -220,10 +217,7 @@
     <div class="go">
       <button class="btn primary" data-go="ext"><svg class="i"><use href="#i-map"/></svg>Mapa do extrativismo</button>
       <button class="btn primary" data-go="cos"><svg class="i"><use href="#i-globe"/></svg>Mapa cosmológico</button>
-      <button class="btn" data-go="tour"><svg class="i"><use href="#i-route"/></svg>Percurso</button>
       <button class="btn" data-go="dossie"><svg class="i"><use href="#i-anchor"/></svg>Arquivo</button>
-      <button class="btn" data-go="caderno"><svg class="i"><use href="#i-book"/></svg>Caderno</button>
-      <button class="btn" data-go="poster"><svg class="i"><use href="#i-layers"/></svg>Pôster A0</button>
     </div>
     <div class="credit">Alice Jales Bartholo de Oliveira · Trabalho Final de Graduação em Arquitetura e Urbanismo · orientação Prof. Dr. Paulo Roberto Carvalho Tavares</div>
   </div>
@@ -239,16 +233,14 @@
     <h3>Como navegar</h3>
     <ul>
       <li><b>Mapas</b> — o <i>Mapa do extrativismo</i> reúne hidrovia das commodities, portos, estradas, Ferrogrão e desmatamento; o <i>Mapa cosmológico</i> reúne encantados, seres do rio, caminhos das comunidades, TI Borari, arqueologia e águas. Territórios aparecem nos dois. ligue e desligue camadas no painel à esquerda; segure o botão direito (ou Ctrl + arraste) para inclinar e girar a câmera sobre o relevo 3D; clique nas feições para ver os atributos.</li>
-      <li><b>Narrativas</b> — os pontos coloridos abrem histórias com texto e imagens. O botão <i>Percurso</i> conduz por eles em sequência.</li>
-      <li><b>Arquivo</b> — as narrativas, as fabulações especulativas (bordados dos encantados e narrativas têxteis, com seus textos) e os dossiês de pesquisa sobre a hidrovia e sobre os encantados e seres não humanos.</li>
-      <li><b>Caderno</b> — o caderno do trabalho para folhear página por página, com zoom (roda do mouse, pinça ou duplo clique) para ler os detalhes.</li>
-      <li><b>Pôster A0</b> — o mapa impresso do extrativismo e das resistências no Baixo Tapajós (841 × 1189 mm), com o corte batimétrico do rio, as ameaças e conflitos numerados e os sítios arqueológicos do IPHAN; amplie para ler as notas e a legenda.</li>
+      <li><b>Narrativas</b> — os pontos coloridos abrem histórias com texto e imagens.</li>
+      <li><b>Arquivo</b> — reúne as <b>narrativas e fabulações</b> (as histórias dos dois mapas e os bordados dos encantados, com seus textos), os <b>dossiês</b> de pesquisa sobre a hidrovia e sobre os encantados e seres não humanos, o <b>caderno</b> do trabalho para folhear com zoom e o <b>mapa físico</b>: o mapa impresso em A0 (841 × 1189 mm) do extrativismo e das resistências no Baixo Tapajós, com o corte batimétrico do rio, as ameaças e conflitos numerados e os sítios arqueológicos do IPHAN.</li>
       <li><b>Editar</b> — com o servidor local ativo, ligue o modo edição para criar pontos no mapa e adicionar imagens. Tudo é salvo na pasta do projeto.</li>
     </ul>
     <h3>Fontes dos dados</h3>
     <p style="font-size:13px">Sítios arqueológicos: IPHAN/CNSA · Terras indígenas: FUNAI · Territórios quilombolas: INCRA · Unidades de conservação: ICMBio · Desmatamento: PRODES/INPE · Hidrografia: ANA · Rodovias e hidrovias: DNIT/SNV, ANTAQ · Áreas urbanizadas e portos: IBGE · Relevo: Mapzen/AWS Terrain Tiles · Mapas base: Esri, CARTO, OpenStreetMap.</p>
     <h3>Sobre os dossiês</h3>
-    <p style="font-size:13px">O <b>Dossiê · hidrovia</b> reúne a pesquisa sobre a hidrovia do Tapajós e seus conflitos com os modos de vida locais (reportagens, relatórios, documentos do MPF e TCU e literatura científica, até outubro de 2026), com o percurso e as camadas correspondentes no mapa. O dossiê <b>Encantados e não humanos</b> trata da espiritualidade das comunidades, dos lugares de respeito e da fauna ameaçada.</p>
+    <p style="font-size:13px">O <b>Dossiê · hidrovia</b> reúne a pesquisa sobre a hidrovia do Tapajós e seus conflitos com os modos de vida locais (reportagens, relatórios, documentos do MPF e TCU e literatura científica, até outubro de 2026), com as camadas correspondentes no mapa. O dossiê <b>Encantados e não humanos</b> trata da espiritualidade das comunidades, dos lugares de respeito e da fauna ameaçada.</p>
   </div>
 </div></div>
 
