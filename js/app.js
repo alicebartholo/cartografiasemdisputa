@@ -8,19 +8,20 @@
   App.setMode = function (m, push = true) {
     if (m === 'mapa') m = App.lastMap || 'cos';
     App.mode = m; if (isMap(m)) { App.lastMap = m; CD.Map.setMapa(m); }
-    const arq = m === 'dossie' || m === 'caderno' || m === 'poster';
+    const arq = m === 'dossie' || m === 'caderno' || m === 'poster' || m === 'fab';
     if (arq) App.lastArq = m;
     document.body.classList.toggle('arq', arq);
     $$('.modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === m || (arq && b.dataset.mode === 'dossie')));
-    const sub = m === 'dossie' ? (/^(dossies|hidrovia|encantados)$/.test(App.dzDoc || '') ? 'dossies' : 'narrativas') : m;
-    $$('#arqNav a').forEach(x => x.classList.toggle('on', arq && x.dataset.arq === sub));
+    $$('#arqNav a').forEach(x => x.classList.toggle('on', arq && x.dataset.arq === m));
     $('#mapView').classList.toggle('on', isMap(m));
     $('#atlasView').classList.toggle('on', m === 'atlas');
     $('#dossieView').classList.toggle('on', m === 'dossie');
     $('#cadernoView').classList.toggle('on', m === 'caderno');
     $('#posterView').classList.toggle('on', m === 'poster');
+    $('#fabView').classList.toggle('on', m === 'fab');
     if (m === 'poster') CD.Poster.open();
     if (m === 'dossie') loadDossie(App.dzDoc);
+    if (m === 'fab') loadFabView();
     if (isMap(m) && CD.Map.map) setTimeout(() => CD.Map.map.resize(), 30);
     if (m === 'atlas' && !CD.Atlas.cur) CD.Atlas.renderGallery();
     if (push && isMap(m) && location.hash !== '#' + CD.MAPAS[m].hash) history.replaceState(null, '', '#' + CD.MAPAS[m].hash);
@@ -28,17 +29,15 @@
   };
   const dzCache = {}; let dzBound = false;
   async function loadDossie(doc) {
-    doc = doc || App.dzDoc || 'narrativas'; App.dzDoc = doc;
+    doc = doc || App.dzDoc || 'dossies'; App.dzDoc = doc;
     const box = $('#dossieBody');
-    if (doc === 'narrativas' || doc === 'fabulacoes') { await renderNarrativas(box); bindDz(box);
-      if (doc === 'fabulacoes') setTimeout(() => App.fabFocus ? scrollFab(App.fabFocus) : scrollToId('nv-fab'), 80); return; }
     // dossiês: os dois documentos numa única página
     if (box.dataset.doc !== 'dossies') {
       box.innerHTML = '<p class="dz-loading">Carregando os dossiês…</p>';
       try {
         for (const d of ['hidrovia', 'encantados']) if (!dzCache[d]) { const r = await fetch('dossie/' + d + '.html', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); dzCache[d] = await r.text(); }
       } catch (e) { box.innerHTML = '<p class="dz-loading">Não foi possível carregar os dossiês. Abra o site pelo servidor local (iniciar_servidor.bat).</p>'; return; }
-      box.innerHTML = `<div class="dz dz-intro"><header class="dz-head"><p class="dz-kicker">arquivo · dossiês de pesquisa</p><h1>Dossiês</h1>
+      box.innerHTML = `<div class="dz dz-intro"><header class="dz-head"><p class="dz-kicker">diplo 1 · dossiês de pesquisa</p><h1>Dossiês</h1>
         <p class="dz-lead">Dois dossiês técnicos sustentam os mapas: a hidrovia do Tapajós em disputa e os encantados e seres não humanos que a hidrovia atravessa.</p>
         <nav class="nv-nav"><a href="#dossie/hidrovia">Hidrovia em disputa</a><a href="#dossie/encantados">Encantados e não humanos</a></nav></header></div>
         <section id="dzw-hidrovia" class="dz-wrap">${dzCache.hidrovia}</section><section id="dzw-encantados" class="dz-wrap">${dzCache.encantados}</section>`;
@@ -66,41 +65,25 @@
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
   }
-  /* meta-aba: as narrativas para ler em sequência, separadas pelos dois mapas */
-  async function renderNarrativas(box) {
-    if (box.dataset.doc === 'narrativas') return;
-    box.innerHTML = '<p class="dz-loading">Carregando as narrativas…</p>';
-    await App.mapReady;
-    const pts = ((CD.Map.points || {}).features || []).slice().sort((a, b) => (a.properties.ordem || 999) - (b.properties.ordem || 999));
-    const sec = id => {
-      const fs = pts.filter(f => CD.mapaDoPonto(f.properties) === id);
-      return `<section class="nv-sec" id="nv-${id}"><h2 class="nv-h">${CD.MAPAS[id].nome}<small>${fs.length} narrativas · ${CD.MAPAS[id].desc}</small></h2>
-        <div class="nv-grid">${fs.map(f => { const p = f.properties; const c = CD.CATS[p.categoria] || {}; const im = (p.imagens || [])[0];
-          return `<article class="nv-card" data-id="${CD.esc(p.id)}">
-            <div class="nv-img" style="${im ? `background-image:url('${CD.esc(im.src)}')` : `background:${c.cor || '#333'}`}"></div>
-            <div class="nv-body"><span class="cat"><i style="background:${c.cor}"></i>${CD.esc(c.nome || '')}</span><h3>${CD.esc(p.titulo)}</h3><p>${CD.esc(p.resumo || '')}</p>
-            <div class="nv-act"><button class="btn sm" data-ler="${CD.esc(p.id)}">Ler</button><a class="btn sm primary" href="#mapa/${encodeURIComponent(p.id)}">Ver no mapa</a></div></div>
-          </article>`; }).join('')}</div></section>`;
-    };
+  /* aba: fabulações especulativas — mapa têxtil (estático, no HTML) + narrativas dos encantados (dinâmico) */
+  let fabBuilt = false, fabBound = false;
+  async function loadFabView() {
+    const box = $('#fabBody');
+    bindFab(box);
+    if (fabBuilt) { if (App.fabFocus) { scrollFab(App.fabFocus); App.fabFocus = null; } return; }
+    fabBuilt = true;
     let fab = []; try { fab = await CD.loadFab(); } catch (e) { }
-    box.innerHTML = `<div class="dz nv"><header class="dz-head"><p class="dz-kicker">arquivo · narrativas e fabulações</p><h1>Narrativas e <span>fabulações</span></h1>
-      <p class="dz-lead">As histórias que atravessam os dois mapas e os bordados dos encantados. Leia aqui ou abra cada uma no lugar a que se refere.</p>
-      <nav class="nv-nav"><a href="#nv-ext">${CD.MAPAS.ext.nome}</a><a href="#nv-cos">${CD.MAPAS.cos.nome}</a><a href="#nv-fab">Fabulações especulativas</a></nav></header>
-      ${sec('ext')}${sec('cos')}
-      <section class="nv-sec fab" id="nv-fab"><h2 class="nv-h">Fabulações especulativas<small>${fab.length} bordados · encantados e narrativas têxteis</small></h2>
-        <p class="dz-lead">Bordados dos encantados e narrativas têxteis feitos à mão a partir das histórias do Baixo Tapajós. Cada peça é uma fabulação: não um registro etnográfico, mas uma forma de dar corpo, linha e lugar ao que o mapa oficial não desenha. As peças com lugar aparecem também no mapa cosmológico.</p>
-        <nav class="nv-nav">${fab.map(x => `<a href="#dossie/fabulacoes/${encodeURIComponent(x.id)}" data-fab="${CD.esc(x.id)}">${CD.esc(x.titulo)}</a>`).join('')}</nav>
-        ${fabHTML(fab)}</section>
-      <div id="nvLeitura" class="nv-leitura"></div></div>`;
-    box.dataset.doc = 'narrativas'; $('#dossieView').scrollTop = 0;
-    box.querySelectorAll('[data-fab-img]').forEach(b => b.onclick = () => CD.lightbox(b.dataset.fabImg, b.dataset.fabCap));
-    box.querySelectorAll('[data-fab]').forEach(a => a.onclick = ev => { ev.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); scrollFab(a.dataset.fab); });
-    box.querySelectorAll('[data-ler]').forEach(b => b.onclick = () => {
-      const f = pts.find(x => x.properties.id === b.dataset.ler); if (!f) return;
-      const L = $('#nvLeitura'); L.innerHTML = `<div class="nv-leitura-box"><button class="btn icon nv-x" title="Fechar">${CD.icon('x')}</button>${CD.storyHTML(f.properties, `<div class="story-actions"><a class="btn sm primary" href="#mapa/${encodeURIComponent(f.properties.id)}">Ver no mapa</a></div>`)}</div>`;
-      L.classList.add('on'); CD.bindLightbox(L, f.properties.imagens || []);
-      $('.nv-x', L).onclick = () => L.classList.remove('on');
-      L.onclick = e => { if (e.target === L) L.classList.remove('on'); };
+    $('#fabCount').textContent = `${fab.length} bordados · encantados e narrativas têxteis`;
+    $('#fabNav').innerHTML = fab.map(x => `<a href="#fab/${encodeURIComponent(x.id)}" data-fab="${CD.esc(x.id)}">${CD.esc(x.titulo)}</a>`).join('');
+    $('#fabCards').innerHTML = fabHTML(fab);
+    bindFab(box);
+    if (App.fabFocus) { setTimeout(() => scrollFab(App.fabFocus), 80); App.fabFocus = null; }
+  }
+  function bindFab(box) {
+    if (fabBound) return; fabBound = true;
+    box.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-fab-img]'); if (b) { CD.lightbox(b.dataset.fabImg, b.dataset.fabCap); return; }
+      const a = ev.target.closest('[data-fab]'); if (a) { ev.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); scrollFab(a.dataset.fab); }
     });
   }
   function bindDz(box) {
@@ -150,9 +133,11 @@
       if (id) { if (!CD.Atlas.cur || CD.Atlas.cur.id !== id) await CD.Atlas.open(id, hs); else if (hs) CD.Atlas.openHotspot(hs); }
       else if (CD.Atlas.cur) CD.Atlas.close();
     } else if (m === 'dossie') {
-      App.dzDoc = id || App.dzDoc || 'narrativas';
-      App.fabFocus = id === 'fabulacoes' ? hs : null;
+      App.dzDoc = (id && id !== 'narrativas' && id !== 'fabulacoes') ? id : (App.dzDoc || 'dossies');
       App.setMode('dossie', false);
+    } else if (m === 'fab') {
+      App.fabFocus = id || null;
+      App.setMode('fab', false);
     } else if (m === 'fabulacao') {
       await App.mapReady;
       App.setMode('cos', false);
@@ -199,13 +184,13 @@
     await CD.api.check();
     await CD.Atlas.load();
     CD.Atlas.init();
-    $$('.modes button').forEach(b => b.onclick = () => { if (b.dataset.mode === 'atlas') location.hash = CD.Atlas.cur ? '#atlas/' + CD.Atlas.cur.id : '#atlas'; else if (b.dataset.mode === 'dossie') location.hash = App.lastArq === 'caderno' ? '#caderno' : App.lastArq === 'poster' ? '#poster' : '#dossie/' + (App.dzDoc || 'narrativas'); else if (b.dataset.mode === 'caderno') location.hash = '#caderno'; else if (b.dataset.mode === 'poster') location.hash = '#poster'; else location.hash = '#' + CD.MAPAS[b.dataset.mode].hash; });
+    $$('.modes button').forEach(b => b.onclick = () => { if (b.dataset.mode === 'atlas') location.hash = CD.Atlas.cur ? '#atlas/' + CD.Atlas.cur.id : '#atlas'; else if (b.dataset.mode === 'dossie') location.hash = App.lastArq === 'poster' ? '#poster' : App.lastArq === 'fab' ? '#fab' : App.lastArq === 'dossie' ? '#dossie/' + (App.dzDoc || 'dossies') : '#caderno'; else if (b.dataset.mode === 'caderno') location.hash = '#caderno'; else if (b.dataset.mode === 'poster') location.hash = '#poster'; else location.hash = '#' + CD.MAPAS[b.dataset.mode].hash; });
     $('#brand').onclick = showIntro;
     $('#btnAbout').onclick = () => $('#about').classList.add('on');
     $('#btnEdit').onclick = () => App.setEditing(!document.body.classList.contains('editing'));
     $$('[data-go]').forEach(b => b.onclick = async () => {
       hideIntro(); const g = b.dataset.go;
-      if (g === 'dossie') location.hash = '#dossie';
+      if (g === 'dossie') location.hash = '#caderno';
       else if (g === 'caderno') location.hash = '#caderno';
       else if (g === 'poster') location.hash = '#poster';
       else if (g === 'tour') App.startTour('principal');

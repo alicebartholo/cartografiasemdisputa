@@ -76,22 +76,11 @@
     requestAnimationFrame(() => { fit(); apply(false); });
   };
 
-  const jumpBtn = $('#posTexJump');
-  if (jumpBtn) jumpBtn.onclick = () => { const t = document.querySelector('.pos-tex'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const jumpBtn = $('#posA34Jump');
+  if (jumpBtn) jumpBtn.onclick = () => { const t = document.querySelector('.pos-extra'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
-  /* mapa têxtil: galeria estática (zoom via lightbox) + encantados já bordados no site */
-  $$('#posterView .tex-full [data-fab-img], #posterView .tex-grid [data-fab-img]').forEach(b => {
+  /* mapas A3/A4: galeria estática (zoom via lightbox) */
+  $$('#posterView .tex-grid [data-fab-img]').forEach(b => {
     b.onclick = () => CD.lightbox(b.dataset.fabImg, b.dataset.fabCap);
   });
-  (async () => {
-    const box = $('#texEnc'); if (!box) return;
-    let fab = []; try { fab = await CD.loadFab(); } catch (e) { return; }
-    const e = CD.esc;
-    box.innerHTML = fab.map(x => {
-      const im = (x.imagens && x.imagens[0]) || x.imagem;
-      return `<figure class="tex-item"><button class="tex-zoom" data-fab-img="${e(im)}" data-fab-cap="${e(x.titulo)}"><img src="${e(im)}" alt="Bordado: ${e(x.titulo)}" loading="lazy"></button>
-        <figcaption>${e(x.titulo)}<br><a class="tex-link" href="#dossie/fabulacoes/${encodeURIComponent(x.id)}">Ver na fabulação</a></figcaption></figure>`;
-    }).join('');
-    box.querySelectorAll('[data-fab-img]').forEach(b => b.onclick = () => CD.lightbox(b.dataset.fabImg, b.dataset.fabCap));
-  })();
 })();

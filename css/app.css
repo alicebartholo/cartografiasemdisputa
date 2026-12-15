@@ -596,8 +596,10 @@ input[type=range]::-moz-range-thumb { background: var(--accent); border: 2px sol
 .story-actions .btn { white-space: normal; text-align: left; line-height: 1.3; }
 
 /* ======================================================= DOSSIÊ · HIDROVIA */
-#dossieView { background: #fff; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#dossieView, #fabView { background: #fff; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 #dossieBody { max-width: 1180px; margin: 0 auto; padding: 48px 32px 96px; color: #111; font-family: Arial, Helvetica, sans-serif; }
+#fabBody { padding-bottom: 80px; color: #111; font-family: Arial, Helvetica, sans-serif; }
+#fabBody .pos-tex { background: transparent; }
 .dz-loading { font-family: var(--font-mono); color: #444; padding: 40px 0; }
 .dz-head { border-bottom: 10px solid #0a0a0a; padding-bottom: 28px; margin-bottom: 36px; }
 .dz-kicker { font-family: var(--font-mono); color: var(--accent); font-weight: 700; letter-spacing: .04em; margin: 0 0 10px; }
@@ -916,7 +918,7 @@ body.arq #arqNav { display: flex; }
 #arqNav a:first-child { border-left: 1px solid #0a0a0a; }
 #arqNav a.on { background: var(--navy); color: #fff; }
 #arqNav a:hover:not(.on) { background: var(--hl); }
-body.arq #dossieView, body.arq #cadernoView, body.arq #posterView { top: calc(var(--top) + 46px); }
+body.arq #dossieView, body.arq #cadernoView, body.arq #posterView, body.arq #fabView { top: calc(var(--top) + 46px); }
 body.arq .nv-leitura { top: calc(var(--top) + 46px); }
 @media (max-width: 760px) { #arqNav { justify-content: flex-start; } #arqNav a { padding: 0 14px; font-size: 11px; } }
 .dz-wrap { scroll-margin-top: 10px; }

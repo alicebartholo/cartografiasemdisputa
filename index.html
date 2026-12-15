@@ -59,7 +59,7 @@
   <nav class="modes">
     <button data-mode="ext"><svg class="i"><use href="#i-map"/></svg><span class="lbl">Mapa do extrativismo</span></button>
     <button data-mode="cos" class="on"><svg class="i"><use href="#i-globe"/></svg><span class="lbl">Mapa cosmológico</span></button>
-    <button data-mode="dossie"><svg class="i"><use href="#i-anchor"/></svg><span class="lbl">Arquivo</span></button>
+    <button data-mode="dossie"><svg class="i"><use href="#i-anchor"/></svg><span class="lbl">Diplo 1</span></button>
   </nav>
   <div class="tools">
     <span class="badge" id="editBadge">MODO EDIÇÃO</span>
@@ -142,7 +142,7 @@
 </section>
 
 <!-- ======================= ATLAS ======================= -->
-<nav id="arqNav"><a href="#dossie/narrativas" data-arq="narrativas">Narrativas e fabulações</a><a href="#dossie/dossies" data-arq="dossies">Dossiês</a><a href="#caderno" data-arq="caderno">Caderno</a><a href="#poster" data-arq="poster">Mapa físico</a></nav>
+<nav id="arqNav"><a href="#caderno" data-arq="caderno">Caderno</a><a href="#poster" data-arq="poster">Mapa físico</a><a href="#fab" data-arq="fab">Fabulações especulativas</a><a href="#dossie/dossies" data-arq="dossie">Dossiês</a></nav>
 <section class="view" id="dossieView"><div id="dossieBody"><p class="dz-loading">Carregando o dossiê…</p></div></section>
 
 <section class="view" id="cadernoView">
@@ -172,17 +172,49 @@
         <button class="btn icon" id="posZoomIn" title="Ampliar (+)" aria-label="Ampliar zoom">+</button>
       </div>
       <a class="btn sm" id="posAlta" href="mapa/a0_alta.webp" target="_blank" rel="noopener" title="Abrir a imagem em alta resolução numa nova aba"><svg class="i"><use href="#i-full"/></svg><span class="lbl">Alta resolução</span></a>
-      <button class="btn sm" id="posTexJump" title="Rolar até o mapa têxtil bordado">Mapa têxtil ↓</button>
+      <button class="btn sm" id="posA34Jump" title="Rolar até os mapas A3 e A4">Mapas A3/A4 ↓</button>
     </div>
     <div id="posStage"><div id="posWrap"><img id="posImg" alt="Mapa físico A0 Cartografias em disputa: mapa do extrativismo, das ameaças e das resistências no Baixo Tapajós, com corte batimétrico do rio, legenda, notas e mapas de situação" draggable="false" decoding="async"></div><div class="cad-hint">roda do mouse, pinça ou duplo clique para ampliar · arraste para mover</div><div class="pos-load">carregando alta resolução…</div></div>
   </div>
 
-  <section class="pos-tex">
+  <section class="pos-tex pos-extra">
     <header class="pos-tex-head">
-      <p class="dz-kicker">arquivo · mapa físico</p>
-      <h2>Mapa têxtil: bordado sobre cianotipia</h2>
-      <p class="dz-lead">A cartografia têxtil é a outra metade deste mapa físico: um tecido cianotipado, bordado à mão, que traduz em agulha e linha o que a cartografia digital também mostra. Clique em qualquer imagem para ampliar.</p>
+      <p class="dz-kicker">diplo 1 · mapa físico</p>
+      <h2>Mapas A3 e A4</h2>
+      <p class="dz-lead">Mapas impressos em A3 e A4 produzidos ao longo da pesquisa: hidrovia, arqueologia, cosmografia e cosmologia do Baixo Tapajós. Clique em qualquer imagem para ampliar.</p>
     </header>
+    <div class="tex-grid">
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_alter_borari.webp" data-fab-cap="Alter do Chão · TI Borari (A3)."><img src="media/mapas_a3a4/mapa_a3a4_alter_borari.webp" alt="Mapa A3: Alter do Chão e TI Borari" loading="lazy"></button><figcaption>Alter do Chão · TI Borari (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_arqueologia_satelite.webp" data-fab-cap="Arqueologia via satélite (A3)."><img src="media/mapas_a3a4/mapa_a3a4_arqueologia_satelite.webp" alt="Mapa A3: arqueologia via satélite" loading="lazy"></button><figcaption>Arqueologia via satélite (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_arqueologia_satelite_vertical.webp" data-fab-cap="Arqueologia via satélite, vertical (A3)."><img src="media/mapas_a3a4/mapa_a3a4_arqueologia_satelite_vertical.webp" alt="Mapa A3: arqueologia via satélite, vertical" loading="lazy"></button><figcaption>Arqueologia via satélite (vertical, A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_hidrovia_1_esteira.webp" data-fab-cap="Hidrovia 1 · a esteira (A3)."><img src="media/mapas_a3a4/mapa_a3a4_hidrovia_1_esteira.webp" alt="Mapa A3: hidrovia, a esteira" loading="lazy"></button><figcaption>Hidrovia 1 · A esteira (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_hidrovia_2_portos.webp" data-fab-cap="Hidrovia 2 · portos e conflitos (A3)."><img src="media/mapas_a3a4/mapa_a3a4_hidrovia_2_portos.webp" alt="Mapa A3: hidrovia, portos e conflitos" loading="lazy"></button><figcaption>Hidrovia 2 · Portos e conflitos (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_hidrovia_3_canal.webp" data-fab-cap="Hidrovia 3 · canal e dragagem (A3)."><img src="media/mapas_a3a4/mapa_a3a4_hidrovia_3_canal.webp" alt="Mapa A3: hidrovia, canal e dragagem" loading="lazy"></button><figcaption>Hidrovia 3 · Canal e dragagem (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_hidrovia_4_arco_norte.webp" data-fab-cap="Hidrovia 4 · Arco Norte (A3)."><img src="media/mapas_a3a4/mapa_a3a4_hidrovia_4_arco_norte.webp" alt="Mapa A3: hidrovia, Arco Norte" loading="lazy"></button><figcaption>Hidrovia 4 · Arco Norte (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_hidrovia_5_soja.webp" data-fab-cap="Hidrovia 5 · soja e escoamento (A3)."><img src="media/mapas_a3a4/mapa_a3a4_hidrovia_5_soja.webp" alt="Mapa A3: hidrovia, soja e escoamento" loading="lazy"></button><figcaption>Hidrovia 5 · Soja e escoamento (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_cosmologico_alter.webp" data-fab-cap="Mapa cosmológico · Alter do Chão (A4)."><img src="media/mapas_a3a4/mapa_a3a4_cosmologico_alter.webp" alt="Mapa A4: mapa cosmológico de Alter do Chão" loading="lazy"></button><figcaption>Mapa cosmológico · Alter do Chão (A4)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_curso_cianotipia.webp" data-fab-cap="Curso do Tapajós · cianotipia (A3)."><img src="media/mapas_a3a4/mapa_a3a4_curso_cianotipia.webp" alt="Mapa A3: curso do Tapajós, cianotipia" loading="lazy"></button><figcaption>Curso do Tapajós · Cianotipia (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_curso_estetica.webp" data-fab-cap="Curso do Tapajós · estética do site (A3)."><img src="media/mapas_a3a4/mapa_a3a4_curso_estetica.webp" alt="Mapa A3: curso do Tapajós, estética do site" loading="lazy"></button><figcaption>Curso do Tapajós · Estética do site (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_curso_satelite.webp" data-fab-cap="Curso do Tapajós · satélite (A3)."><img src="media/mapas_a3a4/mapa_a3a4_curso_satelite.webp" alt="Mapa A3: curso do Tapajós, satélite" loading="lazy"></button><figcaption>Curso do Tapajós · Satélite (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_cosmografia_1.webp" data-fab-cap="Cosmografia 1 · o globo invertido (A3)."><img src="media/mapas_a3a4/mapa_a3a4_cosmografia_1.webp" alt="Mapa A3: cosmografia, o globo invertido" loading="lazy"></button><figcaption>Cosmografia 1 · O globo invertido (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_cosmografia_2.webp" data-fab-cap="Cosmografia 2 · a draga desce ao Encante (A3)."><img src="media/mapas_a3a4/mapa_a3a4_cosmografia_2.webp" alt="Mapa A3: cosmografia, a draga desce ao Encante" loading="lazy"></button><figcaption>Cosmografia 2 · A draga desce ao Encante (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_cosmografia_3.webp" data-fab-cap="Cosmografia 3 · paisagens vivas (A3)."><img src="media/mapas_a3a4/mapa_a3a4_cosmografia_3.webp" alt="Mapa A3: cosmografia, paisagens vivas" loading="lazy"></button><figcaption>Cosmografia 3 · Paisagens vivas (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_cosmografia_4.webp" data-fab-cap="Cosmografia 4 · a partitura do rio (A3)."><img src="media/mapas_a3a4/mapa_a3a4_cosmografia_4.webp" alt="Mapa A3: cosmografia, a partitura do rio" loading="lazy"></button><figcaption>Cosmografia 4 · A partitura do rio (A3)</figcaption></figure>
+      <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/mapas_a3a4/mapa_a3a4_cosmografia_5.webp" data-fab-cap="Cosmografia 5 · fronteiras (A3)."><img src="media/mapas_a3a4/mapa_a3a4_cosmografia_5.webp" alt="Mapa A3: cosmografia, fronteiras" loading="lazy"></button><figcaption>Cosmografia 5 · Fronteiras (A3)</figcaption></figure>
+    </div>
+  </section>
+</section>
+
+<section class="view" id="fabView"><div id="fabBody">
+  <header class="pos-tex-head" style="max-width:1120px;margin:48px auto 0;padding:0 24px">
+    <p class="dz-kicker">diplo 1 · fabulações especulativas</p>
+    <h2>Fabulações especulativas</h2>
+    <p class="dz-lead">O mapa têxtil, bordado e cianotipado à mão, e as narrativas dos encantados e seres não humanos do Baixo Tapajós. Cada peça é uma fabulação: não um registro etnográfico, mas uma forma de dar corpo, linha e lugar ao que o mapa oficial não desenha.</p>
+  </header>
+
+  <section class="pos-tex">
+    <h3 class="tex-sub" style="margin-top:14px">Mapa têxtil: bordado sobre cianotipia</h3>
+    <p class="dz-lead">A cartografia têxtil é a outra metade do mapa físico: um tecido cianotipado, bordado à mão, que traduz em agulha e linha o que a cartografia digital também mostra. Clique em qualquer imagem para ampliar.</p>
 
     <figure class="tex-full">
       <button class="tex-zoom" data-fab-img="media/textil/textil_mapa_completo.webp" data-fab-cap="Mapa têxtil completo: bordado e cianotipia sobre tecido, Baixo Tapajós."><img src="media/textil/textil_mapa_completo.webp" alt="Mapa têxtil completo, bordado e cianotipado sobre tecido, do Baixo Tapajós" loading="lazy"></button>
@@ -209,12 +241,14 @@
       <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/textil/textil_frase_morada_sagrada.webp" data-fab-cap="“Vai mexer na morada sagrada dos nossos encantados”."><img src="media/textil/textil_frase_morada_sagrada.webp" alt="Frase bordada: vai mexer na morada sagrada dos nossos encantados" loading="lazy"></button><figcaption>“Vai mexer na morada sagrada dos nossos encantados”</figcaption></figure>
       <figure class="tex-item"><button class="tex-zoom" data-fab-img="media/textil/textil_mapa_completo_2.webp" data-fab-cap="Mapa têxtil completo, outro ângulo."><img src="media/textil/textil_mapa_completo_2.webp" alt="Mapa têxtil completo, outro ângulo" loading="lazy"></button><figcaption>Mapa têxtil completo (outro ângulo)</figcaption></figure>
     </div>
-
-    <h3 class="tex-sub">Encantados bordados</h3>
-    <p class="dz-lead">Os encantados e seres não humanos já bordados e publicados no site, nas fabulações especulativas.</p>
-    <div class="tex-grid tex-enc" id="texEnc"></div>
   </section>
-</section>
+
+  <section class="nv-sec fab" id="nv-fab">
+    <h2 class="nv-h">Narrativas dos encantados<small id="fabCount">carregando…</small></h2>
+    <nav class="nv-nav" id="fabNav"></nav>
+    <div id="fabCards"></div>
+  </section>
+</div></section>
 
 <section class="view" id="atlasView">
   <div id="gallery" class="scroll">
@@ -258,7 +292,7 @@
     <div class="go">
       <button class="btn primary" data-go="ext"><svg class="i"><use href="#i-map"/></svg>Mapa do extrativismo</button>
       <button class="btn primary" data-go="cos"><svg class="i"><use href="#i-globe"/></svg>Mapa cosmológico</button>
-      <button class="btn" data-go="dossie"><svg class="i"><use href="#i-anchor"/></svg>Arquivo</button>
+      <button class="btn" data-go="dossie"><svg class="i"><use href="#i-anchor"/></svg>Diplo 1</button>
       <a class="btn" href="apresentacao.html" style="text-decoration:none"><svg class="i"><use href="#i-compass"/></svg>Apresentação</a>
     </div>
     <div class="credit">Alice Jales Bartholo de Oliveira · Trabalho Final de Graduação em Arquitetura e Urbanismo · orientação Prof. Dr. Paulo Roberto Carvalho Tavares</div>
@@ -276,7 +310,7 @@
     <ul>
       <li><b>Mapas</b> — o <i>Mapa do extrativismo</i> reúne hidrovia das commodities, portos, estradas, Ferrogrão e desmatamento; o <i>Mapa cosmológico</i> reúne encantados, seres do rio, caminhos das comunidades, TI Borari, arqueologia e águas. Territórios aparecem nos dois. ligue e desligue camadas no painel à esquerda; segure o botão direito (ou Ctrl + arraste) para inclinar e girar a câmera sobre o relevo 3D; clique nas feições para ver os atributos.</li>
       <li><b>Narrativas</b> — os pontos coloridos abrem histórias com texto e imagens.</li>
-      <li><b>Arquivo</b> — reúne as <b>narrativas e fabulações</b> (as histórias dos dois mapas e os bordados dos encantados, com seus textos), os <b>dossiês</b> de pesquisa sobre a hidrovia e sobre os encantados e seres não humanos, o <b>caderno</b> do trabalho para folhear com zoom e o <b>mapa físico</b>: o mapa impresso em A0 (841 × 1189 mm) do extrativismo e das resistências no Baixo Tapajós, com o corte batimétrico do rio, as ameaças e conflitos numerados e os sítios arqueológicos do IPHAN.</li>
+      <li><b>Diplo 1</b> — reúne o <b>caderno</b> do trabalho para folhear com zoom, o <b>mapa físico</b> (o mapa impresso em A0 do extrativismo e das resistências no Baixo Tapajós, com o corte batimétrico do rio, as ameaças e conflitos numerados e os sítios arqueológicos do IPHAN, além dos mapas A3 e A4 de hidrovia, arqueologia e cosmografia), as <b>fabulações especulativas</b> (o mapa têxtil bordado sobre cianotipia e as narrativas dos encantados, com seus textos) e os <b>dossiês</b> de pesquisa sobre a hidrovia e sobre os encantados e seres não humanos.</li>
       <li><b>Editar</b> — com o servidor local ativo, ligue o modo edição para criar pontos no mapa e adicionar imagens. Tudo é salvo na pasta do projeto.</li>
     </ul>
     <h3>Fontes dos dados</h3>
