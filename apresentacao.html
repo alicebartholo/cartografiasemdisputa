@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartografias em Disputa · apresentação</title>
+<meta name="description" content="Apresentação do Trabalho Final de Graduação Cartografias em Disputa: redes de conexão no Baixo Tapajós (FAU/UnB, 2026), com os estudos de caso da Diplomação 2, Embaixada dos Encantados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="css/apr.css" rel="stylesheet">
+</head>
+<body>
+<div class="progresso"></div>
+<header class="topo">
+  <a class="marca" href="#inicio">Cartografias em Disputa</a>
+  <span class="cap-atual"></span>
+  <span class="esp"></span>
+  <a class="bt" href="./">Geoportal</a>
+  <button id="btnMenu" type="button">Capítulos ☰</button>
+</header>
+<nav class="menu" aria-label="Capítulos">
+  <button class="fechar bt" type="button" style="background:none;border:1px solid rgba(255,255,255,.5);color:#fff;padding:6px 10px;font:14px var(--ff-t);cursor:pointer">fechar ✕</button>
+  <ol></ol>
+  <p class="dica">Navegue rolando a página ou pelas setas do teclado (↓ avança, ↑ volta). Clique nas imagens para ampliar.</p>
+</nav>
+
+<div id="mapa" aria-hidden="true"></div>
+<div class="mapa-ui">
+  <svg class="norte" viewBox="0 0 34 46" aria-label="Norte"><polygon points="17,2 27,30 17,24 7,30" fill="currentColor"/><polygon points="17,2 17,24 7,30" fill="#c8102e"/><text x="17" y="44" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="12" fill="currentColor">N</text></svg>
+</div>
+<div class="legenda-mapa"></div>
+
+<main>
+
+<!-- ============================================================ CAPA -->
+<section class="capa" id="inicio" data-parada data-menu="Abertura" data-num="00" data-titulo="">
+  <div class="fundo" style="background-image:url(apresentacao/img/rio_ciano.webp)"></div>
+  <div class="txt rev">
+    <h1>Cartografias <span>em disputa</span></h1>
+    <p class="sub">Redes de conexão no Baixo Tapajós. Como mapear aquilo que o mapa foi inventado para apagar?</p>
+    <p class="meta">Alice Jales Bartholo de Oliveira · Trabalho Final de Graduação · FAU/UnB · 2026<br>Orientação: Prof. Dr. Paulo Roberto Carvalho Tavares</p>
+  </div>
+  <div class="rolar">role ou use ↓<br>▾</div>
+</section>
+
+<!-- abertura sobre o mapa: do continente ao aquatório -->
+<section class="mapa-sec" id="aquatorio" data-titulo="O aquatório">
+  <div class="passo" data-c="-58,-12" data-z="3.3" data-camadas="hidrovia">
+    <span class="tag">Introdução</span>
+    <h3>Um território feito de água</h3>
+    <p>Esta pesquisa toma o Baixo Tapajós como um <b>aquatório</b>: um território em que o rio é o centro do habitar. É pelas águas que se organizam o trabalho, a circulação entre comunidades e as alianças entre humanos e mais-que-humanos.</p>
+  </div>
+  <div class="passo" data-c="-56.6,-5.6" data-z="5.6" data-camadas="tapajos hidrovia">
+    <h3>O Rio Tapajós</h3>
+    <p>Nasce no Mato Grosso e percorre cerca de 1.900 km até encontrar o Amazonas, diante de Santarém. No baixo curso o rio se alarga até cerca de 20 km, com praias de areia branca que avançam sobre o leito.</p>
+  </div>
+  <div class="passo" data-c="-54.9,-2.55" data-z="9.2" data-camadas="hidrovia" data-marca="-54.955,-2.502|Alter do Chão|az;-54.708,-2.43|Santarém">
+    <h3>Alter do Chão e Santarém</h3>
+    <blockquote>“Água é território.”</blockquote>
+    <p>Para o povo Borari de Alter do Chão, é pelas águas que se dão tanto a pesca quanto a conexão com os encantados. As cartografias oficiais, por sua vez, convertem essa paisagem em polígonos, linhas e vetores.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 01 ORIGEM COLONIAL -->
+<section class="cap" id="cap1" data-menu="A origem colonial dos mapas" data-num="01" data-titulo="01 · A origem colonial dos mapas">
+  <div class="fundo"><img src="apresentacao/img/cantino.webp" alt=""></div>
+  <div class="grade">
+    <div class="titulo"><span class="num">CAPÍTULO 01</span><h2>A origem colonial dos mapas</h2></div>
+    <div class="corpo">
+      <p class="epigrafe rev">Da mesma forma que os canhões e os navios de guerra, os mapas foram as armas do imperialismo. [...] os mapas anteciparam o império.<cite>J. B. Harley, 2009, p. 5</cite></p>
+      <p class="lead rev">Antes que se pisasse o solo, o espaço já havia sido recortado, nomeado e reivindicado sobre o papel. As linhas silenciosas produziam, por subtração, a ideia de um espaço vazio: o <b>“vazio demográfico”</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="mapa-sec" data-titulo="01 · A origem colonial dos mapas">
+  <div class="passo verm" data-c="-52,-14" data-z="3.1" data-camadas="tordesilhas" data-marca="-48.5,-6|Tordesilhas, 1494">
+    <span class="tag">Primeiro o traço, depois a posse</span>
+    <h3>Uma linha puramente matemática</h3>
+    <p>Reis e pontífices traçaram sobre a carta marítima um meridiano sem correspondência com a geografia viva e sem consulta aos povos que havia milênios habitavam estas terras. No Brasil, a cartografia antecedeu o território.</p>
+    <figure class="zoomavel"><img src="apresentacao/img/cantino.webp" alt="Planisfério de Cantino"><figcaption>Planisfério de Cantino (c. 1502), com o meridiano de Tordesilhas.</figcaption></figure>
+  </div>
+  <div class="passo" data-c="-56,-4" data-z="4.6" data-camadas="hidrovia" data-marca="-54.708,-2.43|“rio coalhado de pirogas”">
+    <h3>O vazio estava no mapa</h3>
+    <p>Em 1542, frei Gaspar de Carvajal descreveu na foz do Tapajós um “rio coalhado de pirogas”. Aldeamentos Tapajó com dezenas de milhares de habitantes se sustentavam sobre a <b>terra preta</b>. A floresta é cultural, manejada por milênios.</p>
+    <figure class="zoomavel"><img src="apresentacao/img/fritz.webp" alt="Mapa de Samuel Fritz"><figcaption>El Gran Rio Marañon, o Amazonas (1707), de Samuel Fritz, S.I.</figcaption></figure>
+  </div>
+  <div class="passo verm" data-c="-55.2,-4.2" data-z="5.8" data-camadas="rodovias" data-marca="-54.95,-3.9|BR-163">
+    <span class="tag">Integrar para não entregar</span>
+    <h3>A cicatriz em linha reta</h3>
+    <p>A ditadura transformou a ficção do vazio em política: certidões negativas de presença indígena e deslocamentos forçados para “produzir vazios demográficos”. É nessa matriz que se rasgam a BR-163 e a Transamazônica.</p>
+    <figure class="zoomavel"><img src="apresentacao/img/transamazonica2.webp" alt="Abertura da Transamazônica"><figcaption>Abertura da Rodovia Transamazônica (década de 1970). Fonte: Arquivo Nacional.</figcaption></figure>
+  </div>
+</section>
+
+<section class="bloco opaco" data-parada>
+  <div class="tres">
+    <figure class="zoomavel rev"><img src="apresentacao/img/brasilia_cartaz.webp" alt=""><figcaption>Cartaz da exposição brasilien baut brasilia (1957), de Mary Vieira: uma planície verde, sem habitantes, à espera do plano.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/nimuendaju.webp" alt=""><figcaption>Mapa etno-histórico do Brasil (1944), de Curt Nimuendajú: o Planalto Central era habitado e percorrido por Kayapó, Xakriabá, Akwẽ-Xavante, Bororo e Paresí.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/colagem_revista.webp" alt=""><figcaption>Rio Tapajós sobre a Revista Amazônia, colagem (2026). Elaborada pela autora.</figcaption></figure>
+  </div>
+</section>
+<section class="bloco azul" data-parada>
+  <p class="citacao rev">O mapa colonial é a forma gráfica do antropo-cego: o instrumento que torna invisível aquilo que se pretende ocupar.</p>
+  <cite class="rev">A partir de Marisol de la Cadena (2018)</cite>
+</section>
+
+<!-- ============================================================ 02 VIVER-MAPEAR -->
+<section class="cap" id="cap2" data-menu="Viver-mapear(-se)" data-num="02" data-titulo="02 · Viver-mapear(-se)">
+  <div class="fundo"><img src="apresentacao/img/baniwa.webp" alt=""></div>
+  <div class="grade">
+    <div class="titulo"><span class="num">CAPÍTULO 02</span><h2>Viver-mapear (-se)</h2></div>
+    <div class="corpo">
+      <p class="epigrafe rev">Não é mapear outros e ser mapeado por outros em tempo real, é o ato de viver-mapear(-se).<cite>David Sperling, 2024, p. 64</cite></p>
+      <p class="lead rev">Se o mapa foi arma do império, pode também tornar-se instrumento de quem ele apagou? A virada cartográfica lê o mapa como construção ideológica, que representa e produz realidades.</p>
+    </div>
+  </div>
+</section>
+<section class="bloco opaco" data-parada>
+  <div class="duas">
+    <div class="rev">
+      <h3 style="color:var(--azul);font-size:30px">O mapa como prova</h3>
+      <p>A arquitetura forense inverte a direção do olhar estatal. Em <i>Memória da Terra</i>, a autonoma e Paulo Tavares reuniram evidências da ocupação A’uwe-Xavante em Marãiwatsédé: árvores, palmeiras e cipós lidos como monumentos arquitetônicos. Defender a floresta é defender uma arquitetura.</p>
+      <p>Na Nova Cartografia Social da Amazônia, as comunidades escolhem o que mapear e como nomear: a legenda deixa de ser convenção técnica e passa a ser autodefinição.</p>
+    </div>
+    <figure class="zoomavel rev"><img src="apresentacao/img/maraiwatsede.webp" alt=""><figcaption>Documentação das antigas aldeias A’uwe-Xavante em Marãiwatsédé. Fonte: Tavares (2020).</figcaption></figure>
+  </div>
+</section>
+<section class="bloco escuro" data-parada>
+  <div class="mosaico">
+    <figure class="zoomavel rev"><img src="apresentacao/img/baniwa.webp" alt=""><figcaption>Não há cartografia no mundo dos pajés (2020), de Denilson Baniwa, sobre o mapa de Nicolas Sanson (1680).</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/cartografia_social.webp" alt=""><figcaption>Oficina do projeto Nova Cartografia Social da Amazônia. Fonte: PNCSA.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/tossin.webp" alt=""><figcaption>Desmapeando o mundo (2011–2013), de Clarissa Tossin.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/terraforma.webp" alt=""><figcaption>Gaiagrafia, Terra Forma (2019), de Aït-Touati, Arènes e Grégoire: o ponto cartesiano vira ponto de vida.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/cartografias_texteis.webp" alt=""><figcaption>Cartografias Têxteis: o mapa deixa de ser documento de posse e torna-se dádiva em circulação.</figcaption></figure>
+  </div>
+</section>
+<section class="bloco azul" data-parada>
+  <p class="citacao rev">Tecer é uma performance cosmológica, uma mundificação relacional que envolve fibras humanas e não humanas.</p>
+  <cite class="rev">Donna Haraway, 2023, p. 172</cite>
+</section>
+
+<!-- ============================================================ 03 CAMINHAR COM O RIO -->
+<section class="cap" id="cap3" data-menu="Caminhar com o rio" data-num="03" data-titulo="03 · Caminhar com o rio">
+  <div class="fundo"><img src="apresentacao/img/rio_banho.webp" alt=""></div>
+  <div class="grade">
+    <div class="titulo"><span class="num">CAPÍTULO 03</span><h2>Caminhar com o rio</h2></div>
+    <div class="corpo">
+      <p class="epigrafe rev">O vento veio e falou comigo.<cite>Daniel Mira de Carvalho, 2018</cite></p>
+      <p class="lead rev">Dois campos: o Walking Seminar das Cartografias Têxteis (setembro de 2025) e a AA Visiting School Amazon (agosto de 2026). Um mesmo princípio: o conhecimento se dá no caminhar.</p>
+    </div>
+  </div>
+</section>
+<section class="mapa-sec esq" data-titulo="03 · Caminhar com o rio">
+  <div class="passo" data-c="-54.955,-2.5" data-z="12.2" data-p="35" data-camadas="" data-marca="-54.955,-2.502|Alter do Chão">
+    <span class="tag">Primeiro campo · 2025</span>
+    <h3>O Sairé e os barqueiros</h3>
+    <p>Em Alter do Chão, a escuta começou pela festa do Sairé e seguiu com os barqueiros, que contavam histórias pelo caminho. O deslocamento é sempre pelo rio.</p>
+    <figure class="zoomavel"><img src="apresentacao/img/exposicao.webp" alt=""><figcaption>Exposição Cartografias Têxteis em Alter do Chão (2025).</figcaption></figure>
+  </div>
+  <div class="passo" data-c="-55.036,-2.8068" data-z="11.6" data-p="40" data-b="-20" data-camadas="" data-marca="-55.036,-2.8068|Flona · Jamaraquá|az">
+    <h3>A lição das aranhas</h3>
+    <p>Na Floresta Nacional do Tapajós, os moradores observam a altura das teias para definir a altura das palafitas, porque as aranhas sabem até onde o rio vai subir.</p>
+    <blockquote>Olha para as aranhas. Elas ensina-nos. Elas sabem-nos.</blockquote>
+    <figure class="zoomavel"><img src="apresentacao/img/samauma.webp" alt=""><figcaption>Samaúma “vovozona” da Flona do Tapajós. Fonte: Tapajós de Fato.</figcaption></figure>
+  </div>
+  <div class="passo verm" data-c="-55.1,-3.0" data-z="10.2" data-p="30" data-camadas="ti lugares" data-marca="-55.1,-3.0||halo">
+    <span class="tag">Fronteira no tempo</span>
+    <h3>Antes das 17 horas</h3>
+    <p>O cacique Domingos Munduruku pediu que chegássemos à aldeia Bragança antes das 17h: depois disso, a navegação se torna perigosa por causa dos encantados. Atrasamo-nos, e o grupo se perdeu no Igarapé da Encantada.</p>
+    <p>O horário é um limite tão real quanto uma linha de demarcação. <i>(Localização propositalmente aproximada.)</i></p>
+    <figure class="zoomavel"><img src="apresentacao/img/igarape.webp" alt=""><figcaption>Igarapé da Encantada, aldeia Bragança (2025). Acervo da autora.</figcaption></figure>
+  </div>
+  <div class="passo" data-c="-54.73,-2.44" data-z="11.5" data-p="30" data-camadas="" data-marca="-54.73,-2.452|Zoounama, Santarém">
+    <span class="tag">Segundo campo · 2026</span>
+    <h3>Projetar desde o animal</h3>
+    <p>Na AA Visiting School Amazon, o zoológico de Santarém foi repensado como espaço multiespécie. Na oficina de máscaras, cada participante moldou o próprio rosto a partir de um animal, para projetar desde o ponto de vista dele.</p>
+    <figure class="zoomavel"><img src="apresentacao/img/mascaras.webp" alt=""><figcaption>Máscaras para arquitetura (2026). Acervo da autora.</figcaption></figure>
+  </div>
+</section>
+<section class="bloco opaco" data-parada>
+  <div class="col rev">
+    <h3 style="color:var(--azul);font-size:30px">Três lições do campo</h3>
+    <p><b style="color:var(--verm)">1.</b> A cartografia do rio tem fronteiras temporais, tão vinculantes quanto as espaciais.<br>
+    <b style="color:var(--verm)">2.</b> Os saberes que orientam a arquitetura são multiespécie, como as aranhas que calculam a cheia.<br>
+    <b style="color:var(--verm)">3.</b> Mapear exige pedir licença.</p>
+  </div>
+  <div class="tres" style="margin-top:40px">
+    <figure class="zoomavel rev"><img src="apresentacao/img/casa_reza.webp" alt=""><figcaption>Casa de reza, aldeia Bragança (2025).</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/ocarinas.webp" alt=""><figcaption>Ocarinas e apitos do mestre Elves, Santarém (2025).</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/mantas.webp" alt=""><figcaption>Oficina de mantas de látex na Flona do Tapajós (2025).</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ 04 MAPAS-MEMÓRIA -->
+<section class="cap" id="cap4" data-menu="Mapas-memória" data-num="04" data-titulo="04 · Mapas-memória">
+  <div class="fundo"><img src="apresentacao/img/seca.webp" alt=""></div>
+  <div class="grade">
+    <div class="titulo"><span class="num">CAPÍTULO 04</span><h2>Mapas-memória</h2></div>
+    <div class="corpo">
+      <p class="epigrafe rev">Não queremos especulação imobiliária nas margens dos nossos rios, lagos e igarapés. Não queremos prédios maiores que nossas árvores.<cite>Manifesto Borari (2017), em Pereira (2018, p. 353)</cite></p>
+      <p class="lead rev">Antes de ser canal, fronteira ou estoque de energia, o Baixo Tapajós é um território habitado, de longa duração, nomeado acima e abaixo das águas.</p>
+    </div>
+  </div>
+</section>
+<section class="mapa-sec" data-titulo="04 · Mapas-memória">
+  <div class="passo" data-c="-54.95,-2.55" data-z="9.4" data-camadas="arq" data-marca="-54.738,-2.42|Sítio Porto">
+    <span class="tag">Terra preta</span>
+    <h3>Um solo que é documento</h3>
+    <p>Nimuendajú identificou 144 sítios arqueológicos entre Santarém e Alter do Chão. A terra preta, fabricada por gerações, desmente na matéria a ficção do vazio. Os pontos brancos são os sítios registrados pelo IPHAN.</p>
+  </div>
+  <div class="passo" data-c="-54.948,-2.495" data-z="13.4" data-p="45" data-b="15" data-camadas="lugares" data-marca="-54.946,-2.4907|Lago Verde|az">
+    <h3>O coração da cosmologia Borari</h3>
+    <p>A Cobra Grande vive sob o Lago Verde, com a cabeça sob os pés de Nossa Senhora da Saúde e o corpo atravessando a ponta de areia da Ilha do Amor, por um túnel que os botos usam para passar do Tapajós ao lago.</p>
+    <figure class="zoomavel"><img src="media/encantado_cobra_grande.webp" alt="Cobra Grande, bordado"><figcaption>Cobra Grande, bordado da autora.</figcaption></figure>
+  </div>
+  <div class="passo verm" data-c="-54.95,-2.47" data-z="10.6" data-camadas="borari" data-dur="2000">
+    <span class="tag">Autodemarcação Borari</span>
+    <h3>Uma terra indígena que entra no rio</h3>
+    <p>Para os Borari, a terra indígena não pode se limitar à parte terrestre: deve incluir o Lago Verde e parte do Tapajós. Com GPS, ortofoto e faixas de proteção (buffers), a autodemarcação inscreveu no mapa aquilo que o mapa oficial não soube ver.</p>
+    <p style="font-size:13px">Linha tracejada branca: limite autodemarcado. Linha azul: área de interesse da FUNAI.</p>
+  </div>
+</section>
+<section class="bloco opaco" data-parada>
+  <div class="duas">
+    <figure class="zoomavel rev"><img src="apresentacao/img/arqueologia.webp" alt=""><figcaption>Arqueologia do Baixo Tapajós. Elaborado pela autora.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/borari_mapa.webp" alt=""><figcaption>Alter do Chão e a TI Borari. Elaborado pela autora a partir de Fernandes (2025).</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ 05 MAPAS-EMPRESAS -->
+<section class="cap verm" id="cap5" data-menu="Mapas-empresas" data-num="05" data-titulo="05 · Mapas-empresas">
+  <div class="fundo"><img src="apresentacao/img/comboio.webp" alt=""></div>
+  <div class="grade">
+    <div class="titulo"><span class="num">CAPÍTULO 05</span><h2>Mapas-empresas</h2></div>
+    <div class="corpo">
+      <p class="epigrafe rev">Todo pássaro, jacaré, peixe, macaco, jabuti já foi Munduruku algum dia. Se acabam com nosso rio, acaba com todo o povo Munduruku.<cite>Carta do Povo Munduruku à Fiocruz (2017)</cite></p>
+      <p class="lead rev">No vocabulário do planejamento, o Tapajós aparece como hidrovia, corredor logístico, trecho do Arco Norte. O que acontece com um rio quando ele passa a ser medido como mercadoria?</p>
+    </div>
+  </div>
+</section>
+<section class="mapa-sec esq" data-titulo="05 · Mapas-empresas">
+  <div class="passo verm" data-c="-55.6,-4.2" data-z="6.4" data-camadas="hidrovia rodovias ferrograo portos">
+    <span class="tag">O Arco Norte</span>
+    <h3>A esteira das commodities</h3>
+    <p>A soja desce pela BR-163 até Miritituba, embarca em comboios de barcaças, segue pelo Tapajós e pelo Amazonas até os navios oceânicos. A Ferrogrão quer encurtar ainda mais esse caminho.</p>
+    <div class="dado">41 portos</div>
+    <p>previstos ou em operação em Itaituba, Santarém e Rurópolis em 2023, contra 20 em 2013. Apenas onze tinham estudo de impacto ambiental.</p>
+  </div>
+  <div class="passo verm" data-c="-55.97,-4.27" data-z="12.4" data-p="45" data-b="-30" data-camadas="hidrovia portos ti" data-marca="-55.9461,-4.2737|Miritituba;-56.027,-4.283|Praia do Índio|az">
+    <h3>Os portos na rota do peixe</h3>
+    <p>Em Miritituba, os portos controlam quase um quilômetro de margem. Os pescadores da colônia Z-56 passaram a pescar perto de Aveiro, a cerca de três horas de rabeta. As aldeias Munduruku Praia do Mangue e Praia do Índio ficam a menos de dez quilômetros dos terminais.</p>
+    <blockquote>Os portos se instalaram na rota do peixe. <span style="font-style:normal;font-size:13px">Lany Cruz, colônia Z-56</span></blockquote>
+  </div>
+  <div class="passo verm" data-c="-55.3,-3.45" data-z="9.4" data-p="40" data-camadas="hidrovia comboio lugares" data-marca="-55.285,-3.438|Dragagem do canal">
+    <h3>A draga desce ao Encante</h3>
+    <p>A dragagem de sete passagens críticas aprofunda o canal das barcaças. Sob ele está o Fundo, morada dos encantados, que nenhum estudo ambiental considerou.</p>
+    <figure class="zoomavel"><img src="apresentacao/img/draga.webp" alt=""><figcaption>A draga desce até o Encante, cosmografia (2026). Elaborada pela autora.</figcaption></figure>
+  </div>
+  <div class="passo verm" data-c="-54.735,-2.42" data-z="14.6" data-p="50" data-b="20" data-camadas="portos arq" data-marca="-54.7356,-2.4182|Terminal da Cargill">
+    <span class="tag">Santarém</span>
+    <h3>Um terminal sobre um sítio arqueológico</h3>
+    <p>O terminal de grãos da Cargill, em operação desde 2003, aterrou a praia de Vera Paz e se assenta sobre o Sítio Porto, o maior sítio tapajônico, com 35,7 hectares de terra preta e cerâmica com mais de mil anos.</p>
+    <figure class="zoomavel"><img src="apresentacao/img/cargill.webp" alt=""><figcaption>Terminal de grãos da Cargill em Santarém (2024).</figcaption></figure>
+  </div>
+  <div class="passo" data-c="-54.66,-2.47" data-z="12" data-p="35" data-camadas="portos" data-marca="-54.655,-2.468|Lago do Maicá|az">
+    <h3>Lago do Maicá</h3>
+    <p>Abasteceria cerca de 30% do peixe de Santarém e dele dependem cerca de 1.500 pescadores. O Plano Diretor de 2018 o converteu de Área de Proteção Ambiental em zona portuária, diante de seis quilombos.</p>
+  </div>
+  <div class="passo" data-c="-54.736,-2.419" data-z="15.2" data-p="55" data-b="-25" data-camadas="" data-marca="-54.7366,-2.4194|33 dias de ocupação|az">
+    <span class="tag">Resistência · 2026</span>
+    <h3>O rio pode ser interrompido</h3>
+    <p>A ocupação do terminal da Cargill por povos do Baixo Tapajós durou 33 dias e terminou com a revogação do decreto que incluía as hidrovias no Programa Nacional de Desestatização.</p>
+    <figure class="zoomavel"><img src="apresentacao/img/ocupacao.webp" alt=""><figcaption>Ocupação do terminal da Cargill, janeiro e fevereiro de 2026.</figcaption></figure>
+  </div>
+</section>
+<section class="bloco escuro" data-parada>
+  <div class="tres">
+    <figure class="zoomavel rev"><img src="apresentacao/img/esteira.webp" alt=""><figcaption>A esteira das commodities. Elaborado pela autora.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/portos_peixe.webp" alt=""><figcaption>Os portos na rota do peixe. Elaborado pela autora.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/itaituba.webp" alt=""><figcaption>Praia Beira Rio, Itaituba; ao fundo, uma barcaça de grãos. Foto: Carolina Bataier / Brasil de Fato.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ 06 COSMOGRAFIAS -->
+<section class="cap" id="cap6" data-menu="Cosmografias" data-num="06" data-titulo="06 · Cosmografias">
+  <div class="fundo"><img src="apresentacao/img/ciano2.webp" alt=""></div>
+  <div class="grade">
+    <div class="titulo"><span class="num">CAPÍTULO 06</span><h2>Cosmografias</h2></div>
+    <div class="corpo">
+      <p class="epigrafe rev">Essa luta é política, mas ela é espiritual também.<cite>Auricélia Arapiun, 2026</cite></p>
+      <p class="lead rev">Para os povos do Baixo Tapajós, a cosmologia não é um conjunto de crenças sobre um mundo dado, mas o próprio modo de fazer mundo. O cosmos se organiza em três patamares: o céu, a terra e o fundo.</p>
+    </div>
+  </div>
+</section>
+<section class="mapa-sec" data-titulo="06 · Cosmografias">
+  <div class="passo" data-c="-55.3,-3.1" data-z="7.6" data-camadas="lugares naohumanos hidrovia">
+    <span class="tag">O rio habitado</span>
+    <h3>Lugares com donos</h3>
+    <p>O território não é um estoque de recursos, mas uma rede de lugares com donos, onde a abundância depende de relações mantidas. Os círculos azuis indicam lugares de encantados, sempre em posição aproximada; as linhas tracejadas, caminhos de peixes, botos e quelônios.</p>
+  </div>
+  <div class="passo" data-c="-56.25,-4.5" data-z="9.6" data-p="40" data-camadas="lugares ti hidrovia" data-marca="-56.2585,-4.47||halo">
+    <h3>Daje Kapap Eypi</h3>
+    <p>No Médio Tapajós, é o lugar onde os porcos que levavam o filho de Karosakaybu estreitaram o leito do rio para atravessá-lo. Na rocha ficaram o rastro dos porcos e as pegadas do herói criador. Os pedrais são morada das mães dos peixes.</p>
+    <blockquote>Todos os animais têm sua mãe.</blockquote>
+  </div>
+  <div class="passo" data-c="-54.75,-2.4" data-z="11.4" data-p="30" data-camadas="naohumanos lugares hidrovia" data-marca="-54.8168,-2.4185|Boto-vermelho|az">
+    <h3>Gente do fundo</h3>
+    <p>O boto-vermelho e o tucuxi, parentes encantados, estão hoje “Em Perigo”. Nenhum estudo mediu o ruído das barcaças sobre botos, peixes e quelônios: o que o Estado não mede, o mapa precisa indicar como ausência.</p>
+    <figure class="zoomavel"><img src="media/bordado_boto_cor_de_rosa.webp" alt=""><figcaption>Boto-cor-de-rosa, bordado da autora.</figcaption></figure>
+  </div>
+</section>
+<section class="bloco opaco" data-parada>
+  <div class="col rev"><p class="citacao" style="font-size:clamp(24px,2.8vw,38px)">Chamamos de cosmografia esse modo de mapear que toma a cosmologia como forma de mundificação, e não como crença a ser registrada em nota de rodapé.</p></div>
+  <div class="tres" style="margin-top:50px">
+    <figure class="zoomavel rev"><img src="apresentacao/img/globo.webp" alt=""><figcaption>O globo invertido do Tapajós. Cosmografia, 2026.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/paisagens.webp" alt=""><figcaption>Paisagens vivas do Baixo Tapajós. Cosmografia, 2026.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/fronteiras.webp" alt=""><figcaption>Fronteiras que não fecham. Cosmografia, 2026.</figcaption></figure>
+  </div>
+</section>
+<section class="bloco escuro" data-parada>
+  <div class="mosaico">
+    <figure class="zoomavel rev"><img src="media/encantado_mulher_dourado.webp" alt=""><figcaption>Mulher de Dourado, que protege a aldeia Bragança.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="media/bordado_matinta_pereira.webp" alt=""><figcaption>Matinta Pereira.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="media/bordado_muiraquita.webp" alt=""><figcaption>Muiraquitã.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="media/bordado_cidade_floresta.webp" alt=""><figcaption>A cidade-floresta do Encante.</figcaption></figure>
+    <figure class="zoomavel rev"><img src="media/bordado_seres_floresta_1.webp" alt=""><figcaption>Seres da floresta.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ 07 SUJEITO DE DIREITOS -->
+<section class="cap" id="cap7" data-menu="Sujeito de direitos" data-num="07" data-titulo="07 · Sujeito de direitos">
+  <div class="fundo"><img src="apresentacao/img/atrato.webp" alt=""></div>
+  <div class="grade">
+    <div class="titulo"><span class="num">CAPÍTULO 07</span><h2>Sujeito de direitos</h2></div>
+    <div class="corpo">
+      <p class="epigrafe rev">As primeiras linhas deste contrato plurinacional e multiespécie estão sendo traçadas onde a selva e os rios se reúnem como assembleia política.<cite>Ursula Biemann e Paulo Tavares, Selva Jurídica (2016), tradução livre</cite></p>
+      <p class="lead rev">Se o rio é morada de sujeitos, pode ele mesmo ser reconhecido como sujeito? Do Vilcabamba (2011) ao Atrato (2016) e ao Rio Laje, Komi Memem (2023), o direito começa a reconhecer os rios como entes vivos.</p>
+    </div>
+  </div>
+</section>
+<section class="mapa-sec esq" data-titulo="07 · Sujeito de direitos">
+  <div class="passo" data-c="-55.15,-2.45" data-z="9.4" data-camadas="ti lugares" data-marca="-55.2642,-2.5665|Rio Arapiuns|az">
+    <span class="tag">Arapiuns Rio de Direitos</span>
+    <h3>O rio que interconecta</h3>
+    <p>Jovens de comunidades tradicionais e indígenas do PAE Lago Grande reivindicam o Arapiuns como sujeito de direitos. Antes do projeto de lei, propõem uma consulta territorial: os direitos do rio sobem do território para as instituições.</p>
+    <figure class="zoomavel"><img src="apresentacao/img/arapiuns2.webp" alt=""><figcaption>“O Rio Arapiuns está vivo e tem direitos.”</figcaption></figure>
+  </div>
+  <div class="passo verm" data-c="-55.6,-3.6" data-z="6.9" data-camadas="tapajos" data-dur="3200">
+    <h3>O Tapajós como Ser-Rio</h3>
+    <p>Em 24 de janeiro de 2026, durante a ocupação do terminal da Cargill, o movimento indígena e os movimentos sociais exigiram que o Tapajós fosse respeitado como sujeito de direitos, um rio que vive e deve ser livre de privatização.</p>
+    <blockquote>Nós queremos ser consultados, mas outros seres também precisam ser. Quem vai consultar os animais? Quem vai consultar os espíritos? <span style="font-style:normal;font-size:13px">Alessandra Korap Munduruku</span></blockquote>
+  </div>
+</section>
+<section class="bloco azul" data-parada>
+  <p class="citacao rev">Não estão no território: são o território, são o rio.</p>
+  <cite class="rev">Jovens do Arapiuns</cite>
+</section>
+
+<!-- ============================================================ 08 BORDAR O AQUATÓRIO -->
+<section class="cap" id="cap8" data-menu="Bordar o aquatório" data-num="08" data-titulo="08 · Bordar o aquatório">
+  <div class="fundo"><img src="apresentacao/img/bordado3.webp" alt=""></div>
+  <div class="grade">
+    <div class="titulo"><span class="num">CAPÍTULO 08</span><h2>Bordar o aquatório</h2></div>
+    <div class="corpo">
+      <p class="epigrafe rev">Eu penso que essas coisas estão tudo no seu cantinho.<cite>Morador de Alter do Chão, em Pereira (2018, p. 250)</cite></p>
+      <p class="lead rev">Se a régua foi o instrumento do mapa colonial, a agulha é o instrumento desta pesquisa.</p>
+    </div>
+  </div>
+</section>
+<section class="bloco opaco" data-parada>
+  <div class="duas">
+    <div class="rev">
+      <h3 style="color:var(--azul);font-size:30px">Do SIG ao sol, do sol à agulha</h3>
+      <p>Cada peça parte de um mapa geoprocessado. As camadas são simplificadas e impressas em negativo sobre uma transparência, sobrepostas ao tecido emulsionado e expostas ao sol. A água corrente revela e fixa a imagem.</p>
+      <p>O dado técnico não é descartado, mas recolocado: deixa de ser a verdade final do território e passa a ser o fundo sobre o qual a agulha costura caminhos, sementes e encantados.</p>
+      <p>A mão não alcança a exatidão de uma coordenada, e esse limite é também uma escolha ética: os lugares sagrados aparecem como presença, e não como ponto localizável.</p>
+    </div>
+    <figure class="zoomavel rev"><img src="apresentacao/img/bordado4.webp" alt=""><figcaption>Mapas têxteis (2026): cianotipia e bordado. Acervo da autora.</figcaption></figure>
+  </div>
+</section>
+<section class="bloco escuro" data-parada>
+  <div class="tres">
+    <figure class="zoomavel rev"><img src="apresentacao/img/bordado1.webp" alt=""><figcaption>Cobra Grande em Alter do Chão, cianotipia e bordado (2026).</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/bordado2.webp" alt=""><figcaption>Cianotipia do Baixo Tapajós (2026).</figcaption></figure>
+    <figure class="zoomavel rev"><img src="apresentacao/img/folha.webp" alt=""><figcaption>Folha, cianotipia (2026).</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ CONSIDERAÇÕES -->
+<section class="bloco azul" id="final" data-parada data-menu="Considerações finais" data-num="·" data-titulo="Considerações finais">
+  <div class="col rev">
+    <h2 style="font-size:clamp(32px,4vw,56px)">Outro modo de mapear</h2>
+    <p>A resposta não está num mapa mais preciso, mas em outro modo de mapear. De um lado, o rio como canal; de outro, o rio como aquatório vivo, feito de caminhos, sementes e encantados.</p>
+    <p>Reconhecer o Rio Tapajós como sujeito de direitos é consequência lógica e ética de uma pesquisa que recusa a cartografia colonial do esvaziamento.</p>
+    <div class="botoes">
+      <a class="botao" href="./#extrativismo">Mapa do extrativismo</a>
+      <a class="botao" href="./#cosmologia">Mapa cosmológico</a>
+      <a class="botao cl" href="./#caderno">Ler o caderno</a>
+      <a class="botao cl" href="./#poster">Mapa A0</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ DIPLO 2 -->
+<section class="cap" id="diplo2" data-menu="Diplo 2 · Embaixada dos Encantados" data-num="D2" data-titulo="Diplo 2 · Embaixada dos Encantados">
+  <div class="fundo"><img src="apresentacao/img/igarape.webp" alt=""></div>
+  <div class="grade">
+    <div class="titulo"><span class="num">DIPLOMAÇÃO 2</span><h2>Embaixada dos Encantados</h2></div>
+    <div class="corpo">
+      <p class="lead rev">Uma arquitetura flutuante no Rio Tapajós onde humanos e não humanos possam habitar o mesmo espaço.</p>
+      <p class="lead rev">Se o rio é morada de encantados e caminho de peixes, botos e quelônios, a Embaixada não ocupa o rio: pede licença a ele. É um lugar de diplomacia entre mundos, que flutua com a cheia e a vazante.</p>
+    </div>
+  </div>
+</section>
+<section class="mapa-sec" data-titulo="Diplo 2 · Embaixada dos Encantados">
+  <div class="passo" data-c="-55.0,-2.75" data-z="8.6" data-p="35" data-camadas="lugares naohumanos hidrovia">
+    <span class="tag">Diplomação 2</span>
+    <h3>Flutuar entre caminhos</h3>
+    <p>A Embaixada parte das camadas desta pesquisa: os lugares dos encantados, os caminhos não humanos e a hidrovia que os atravessa. Os cinco estudos a seguir são referências de como projetar sobre a água, com o território e para além do humano.</p>
+  </div>
+</section>
+
+<section class="diplo" id="estudos" data-menu="Estudos de caso" data-num="D2" data-titulo="Diplo 2 · Estudos de caso">
+  <div class="bloco" data-parada style="padding-bottom:4vh">
+    <div class="col rev"><h2 style="color:var(--azul);font-size:clamp(34px,4.4vw,64px)">Cinco estudos de caso</h2>
+    <p>Uma floresta que é edifício, uma embaixada para golfinhos, um palco que sobe com a cheia, uma escola sobre barris e uma escola que é um tatu.</p></div>
+  </div>
+
+  <article class="estudo" id="e1">
+    <div class="cab rev"><span class="n">1</span><h3>Edifício-Floresta (e vice-versa)</h3><span class="ficha">Micrópolis (Felipe Carnevalli, Marcela Rosenburg, Márcio Gibram e Wellington Cançado) · Brasil · 2024</span></div>
+    <div class="conteudo">
+      <div class="galeria rev" data-estudo="floresta">
+        <figure class="zoomavel"><img src="apresentacao/estudos/floresta_1.webp" alt="Edifício-Floresta" data-falta="Imagem: Micrópolis / ArchDaily"><figcaption>Edifício-Floresta. Imagem: Micrópolis, Wellington Cançado.</figcaption></figure>
+        <figure class="zoomavel"><img src="apresentacao/estudos/floresta_2.webp" alt="" data-falta="Imagem: Micrópolis / ArchDaily"><figcaption>Interior habitado por pessoas e plantas. Imagem: Micrópolis.</figcaption></figure>
+        <figure class="zoomavel"><img src="apresentacao/estudos/floresta_3.webp" alt="" data-falta="Imagem: Micrópolis / ArchDaily"><figcaption>A floresta ocupando o lote urbano. Imagem: Micrópolis.</figcaption></figure>
+      </div>
+      <div class="texto rev">
+        <p>Uma proposta-ensaio que parte de um dado incômodo: cerca de 80% da população brasileira vive sobre o que já foi floresta. Os autores propõem ler as cidades como ruínas florestais. As imagens mostram um edifício urbano tomado pela floresta, habitado ao mesmo tempo por pessoas, plantas e bichos: o edifício como floresta, e a floresta como edifício.</p>
+        <blockquote style="border-left:3px solid var(--verm);padding-left:12px;margin:0 0 1em;font-style:italic">Vivemos sobre ex-florestas mas resistimos a pensar as cidades como ruínas florestais.</blockquote>
+        <div class="licao"><b>Para a Embaixada</b>Inverter a relação entre edifício e natureza: a estrutura como suporte de vida, e não como objeto isolado sobre um “terreno vazio”.</div>
+        <p class="creditos">Fonte: Carnevalli, Rosenburg, Gibram e Cançado, “Edifício-Floresta (e vice-versa)”, ArchDaily Brasil, 2024. Imagens: Micrópolis, Wellington Cançado.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="estudo" id="e2">
+    <div class="cab rev"><span class="n">2</span><h3>Dolphin Embassy</h3><span class="ficha">Ant Farm (Doug Michels, Chip Lord, Curtis Schreier e outros) · projeto não construído · 1974–1978</span></div>
+    <div class="conteudo">
+      <div class="galeria rev">
+        <figure class="zoomavel"><img src="apresentacao/estudos/dolphin_1.webp" alt="Dolphin Embassy" data-falta="Desenho: Ant Farm / Hidden Architecture"><figcaption>The Dolphin Embassy, vista de popa. Desenho: Ant Farm, 1977.</figcaption></figure>
+        <figure class="zoomavel"><img src="apresentacao/estudos/dolphin_2.webp" alt="" data-falta="Desenho: Ant Farm"><figcaption>Perspectiva explodida da embarcação. Desenho: Ant Farm.</figcaption></figure>
+        <figure class="zoomavel"><img src="apresentacao/estudos/dolphin_3.webp" alt="" data-falta="Planta: Ant Farm"><figcaption>Planta: deck, piscina dos cetáceos e cápsulas. Desenho: Ant Farm.</figcaption></figure>
+      </div>
+      <div class="texto rev">
+        <p>Uma embaixada para golfinhos: o coletivo californiano Ant Farm projetou uma embarcação de pesquisa móvel, movida a energia solar, para estudar a comunicação entre humanos e golfinhos. Mais do que os desenhos, o interesse estava nas relações sociais que o projeto propunha entre as duas espécies.</p>
+        <p>O projeto nunca reuniu financiamento suficiente. Doug Michels o descreveu como “um projeto gigantesco, além da escala que podíamos realizar”.</p>
+        <div class="licao"><b>Para a Embaixada</b>O nome e a premissa: uma arquitetura de diplomacia entre espécies, que se desloca até o outro em vez de trazê-lo para dentro.</div>
+        <p class="creditos">Fonte: Hidden Architecture, “Dolphin Embassy”. Desenhos: Ant Farm, 1977.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="estudo" id="e3">
+    <div class="cab rev"><span class="n">3</span><h3>Palco flutuante do Muyuna Fest</h3><span class="ficha">Espacio Común · Belén, Iquitos, Peru · 2025 · 175 m²</span></div>
+    <div class="conteudo">
+      <div class="galeria rev">
+        <figure class="zoomavel"><img src="apresentacao/estudos/muyuna_1.webp" alt="Palco flutuante do Muyuna Fest" data-falta="Foto: Eleazar Cuadros"><figcaption>Palco flutuante em Belén. Foto: © Eleazar Cuadros.</figcaption></figure>
+        <figure class="zoomavel"><img src="apresentacao/estudos/muyuna_2.webp" alt="" data-falta="Foto: Archivo Proyecto Muyuna"><figcaption>O palco no bairro anfíbio de Belén. Foto: Eleazar Cuadros / Archivo Proyecto Muyuna.</figcaption></figure>
+        <figure class="zoomavel"><img src="apresentacao/estudos/muyuna_3.webp" alt="" data-falta="Desenho: Espacio Común"><figcaption>Corte. Desenho: Espacio Común.</figcaption></figure>
+      </div>
+      <div class="texto rev">
+        <p>Palco flutuante construído com moradores de Belén, em maio de 2025, durante a cheia do rio Itaya, para o Muyuna Fest, festival de cinema que dá voz às comunidades amazônicas. Em madeira, ancorado diante da escola Estrellita de Jesús, funciona como infraestrutura temporária para a vida pública do bairro.</p>
+        <p>Segundo a equipe, o projeto respondeu “à lógica anfíbia do território e às práticas culturais locais”.</p>
+        <div class="licao"><b>Para a Embaixada</b>Construir com quem vive na água, com técnicas locais, e aceitar o ciclo da cheia como parte do programa.</div>
+        <p class="creditos">Fonte: ArchDaily Brasil, 2025. Fotos: Eleazar Cuadros, Daniel Martínez-Quintanilla e Archivo Proyecto Muyuna.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="estudo" id="e4">
+    <div class="cab rev"><span class="n">4</span><h3>Escola flutuante de Makoko</h3><span class="ficha">NLÉ (Kunlé Adeyemi) · Lagos, Nigéria · 2013 · cerca de 100 m²</span></div>
+    <div class="conteudo">
+      <div class="galeria rev">
+        <figure class="zoomavel"><img src="apresentacao/estudos/makoko_1.webp" alt="Escola flutuante de Makoko" data-falta="Imagem: NLÉ / ArchDaily"><figcaption>Escola flutuante de Makoko. Imagem: NLÉ (via Gizmag).</figcaption></figure>
+        <figure class="zoomavel"><img src="apresentacao/estudos/makoko_2.webp" alt="" data-falta="Imagem: NLÉ"><figcaption>Os barris plásticos que fazem a plataforma flutuar. Imagem: NLÉ.</figcaption></figure>
+        <figure class="zoomavel"><img src="apresentacao/estudos/makoko_3.webp" alt="" data-falta="Imagem: NLÉ"><figcaption>A plataforma de madeira sobre os barris. Imagem: NLÉ.</figcaption></figure>
+      </div>
+      <div class="texto rev">
+        <p>Uma escola de três níveis, em forma de A e com cerca de 10 m de altura, para cerca de 100 alunos, na comunidade lacustre de Makoko. A plataforma flutua sobre cerca de 256 barris plásticos e a estrutura é de madeira de origem local, respondendo à falta de terra e às inundações.</p>
+        <p>O protótipo foi desmontado em 2016, depois de ceder com chuvas fortes: um lembrete de que a arquitetura flutuante depende de manutenção e de apropriação pela comunidade.</p>
+        <div class="licao"><b>Para a Embaixada</b>Flutuação simples, modular e de baixo custo, e a pergunta sobre quem cuida da estrutura ao longo do tempo.</div>
+        <p class="creditos">Fonte: ArchDaily Brasil, “Escola Flutuante em Makoko / NLÉ Architects”, 2013.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="estudo" id="e5">
+    <div class="cab rev"><span class="n">5</span><h3>Escola-Tatu (Iró’Órãpe)</h3><span class="ficha">Projeto de Maria Lopes, a partir da comunidade A’uwẽ-Xavante · TI São Marcos, Barra do Garças (MT) · 2007</span></div>
+    <div class="conteudo">
+      <div class="galeria rev">
+        <figure class="zoomavel"><img src="apresentacao/tatu/escola2.webp" alt="Escola-Tatu"><figcaption>Escola-Tatu, 2022. Acervo da autora.</figcaption></figure>
+        <figure class="zoomavel"><img src="apresentacao/tatu/aerea.webp" alt=""><figcaption>Vista aérea, 2025. Foto: Cesar Diniz.</figcaption></figure>
+        <figure class="zoomavel"><img src="apresentacao/tatu/ritual.webp" alt=""><figcaption>Ritual Xavante, 2022. Acervo da autora.</figcaption></figure>
+        <figure class="zoomavel"><img src="apresentacao/tatu/esquema_aldeia.webp" alt=""><figcaption>Esquema de uma aldeia Xavante. Fonte: Giaccaria e Heide (1984).</figcaption></figure>
+        <figure class="zoomavel"><img src="apresentacao/tatu/materialidade2.webp" alt=""><figcaption>Materialidade, 2022. Acervo da autora.</figcaption></figure>
+      </div>
+      <div class="texto rev">
+        <p>A primeira escola em forma de tatu do mundo nasceu de um sonho do professor Máximo Xavante e de uma demanda da própria comunidade, recusando os projetos padronizados do Estado. A cabeça aponta para o leste, direção em que os mortos são sepultados no Warã.</p>
+        <table class="tabela-tatu">
+          <tr><th>Setor</th><th>Tatu</th><th>Função</th></tr>
+          <tr><td>Biblioteca</td><td>Cabeça</td><td>Saber pela oralidade e transmissão ancestral</td></tr>
+          <tr><td>Refeitório e cantina</td><td>Tronco</td><td>Alimentação e nutrição coletiva</td></tr>
+          <tr><td>Salas de aula</td><td>Barriga</td><td>Educação territorializada</td></tr>
+          <tr><td>Sanitários</td><td>Rabo</td><td>Resíduos e manutenção</td></tr>
+        </table>
+        <p>Não é um “edifício-pato”: é a humanidade Xavante que assume o corpo do tatu como tecnologia cultural. A forma não segue a função, segue a história.</p>
+        <div class="licao"><b>Para a Embaixada</b>Uma antropo-zoo-arquitetura: o edifício como corpo de um ser, orientado pela cosmologia e desenhado a partir de quem vai habitá-lo.</div>
+        <div class="botoes"><a class="botao az" href="#ensaio" data-abre-ensaio>Ler o ensaio teórico (caderno)</a></div>
+        <p class="creditos">Ensaio de Teoria e História da Arquitetura e Urbanismo, FAU/UnB, 2026. Orientação: Profa. Dra. Liza Maria Souza de Andrade.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<footer class="rodape" data-parada>
+  <div class="col">
+    <h2 style="font-size:clamp(28px,3.4vw,46px)">Cartografias em Disputa</h2>
+    <p>Redes de conexão no Baixo Tapajós. Trabalho Final de Graduação, Faculdade de Arquitetura e Urbanismo, Universidade de Brasília, 2026.</p>
+    <div class="botoes"><a class="botao" href="./">Abrir o geoportal</a><a class="botao cl" href="#inicio">Voltar ao início</a></div>
+    <small>Imagens de satélite © Esri, Maxar, Earthstar Geographics. Lugares sagrados representados em posição aproximada. Créditos das imagens nas legendas.</small>
+  </div>
+</footer>
+</main>
+
+<div class="visor" role="dialog" aria-label="Imagem ampliada"><button class="x" type="button">fechar ✕</button><img alt=""><div class="leg"></div></div>
+<div class="leitor" role="dialog" aria-label="Ensaio teórico">
+  <div class="barra"><b>Escola-Tatu (Iró’Órãpe) · ensaio teórico</b><span class="esp"></span>
+    <button class="ant" type="button">‹ anterior</button><span class="cont"></span><button class="prox" type="button">próxima ›</button>
+    <button class="zbt" type="button">Ampliar</button><a class="botao cl" style="padding:5px 10px;font-size:13px;border-width:1px" href="ensaio/escola_tatu_iro_orape.pdf" download>PDF</a></div>
+  <button class="x" type="button">fechar ✕</button>
+  <div class="palco"><div class="folhas"></div></div>
+  <div class="miniaturas"></div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="js/apr.js"></script>
+<script>
+// imagens dos estudos ainda não baixadas: mostra um espaço reservado com o crédito
+document.querySelectorAll('img[data-falta]').forEach(function (im) {
+  function falta() { var d = document.createElement('div'); d.className = 'vazio'; d.textContent = im.dataset.falta; im.closest('figure').replaceChildren(d); }
+  if (im.complete && im.naturalWidth === 0) falta(); else im.addEventListener('error', falta);
+});
+</script>
+</body>
+</html>
