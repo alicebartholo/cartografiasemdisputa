@@ -76,6 +76,9 @@
     requestAnimationFrame(() => { fit(); apply(false); });
   };
 
+  const jumpBtn = $('#posTexJump');
+  if (jumpBtn) jumpBtn.onclick = () => { const t = document.querySelector('.pos-tex'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+
   /* mapa têxtil: galeria estática (zoom via lightbox) + encantados já bordados no site */
   $$('#posterView .tex-full [data-fab-img], #posterView .tex-grid [data-fab-img]').forEach(b => {
     b.onclick = () => CD.lightbox(b.dataset.fabImg, b.dataset.fabCap);
