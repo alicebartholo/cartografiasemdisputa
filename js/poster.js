@@ -1,7 +1,7 @@
 /* Pôster A0 — visualizador com zoom e arrasto (sem bibliotecas externas).
    Roda do mouse, pinça, duplo clique, botões − / + e teclas + / − / 0. Ao ampliar, troca para a versão em alta resolução. */
 (function () {
-  const CD = window.CD, $ = CD.$;
+  const CD = window.CD, $ = CD.$, $$ = CD.$$;
   const P = CD.Poster = { ready: false };
   const SRC = 'mapa/a0.webp', HI = 'mapa/a0_alta.webp';
   const Z = { s: 1, x: 0, y: 0, max: 7 };
@@ -75,4 +75,20 @@
     }
     requestAnimationFrame(() => { fit(); apply(false); });
   };
+
+  /* mapa têxtil: galeria estática (zoom via lightbox) + encantados já bordados no site */
+  $$('#posterView .tex-full [data-fab-img], #posterView .tex-grid [data-fab-img]').forEach(b => {
+    b.onclick = () => CD.lightbox(b.dataset.fabImg, b.dataset.fabCap);
+  });
+  (async () => {
+    const box = $('#texEnc'); if (!box) return;
+    let fab = []; try { fab = await CD.loadFab(); } catch (e) { return; }
+    const e = CD.esc;
+    box.innerHTML = fab.map(x => {
+      const im = (x.imagens && x.imagens[0]) || x.imagem;
+      return `<figure class="tex-item"><button class="tex-zoom" data-fab-img="${e(im)}" data-fab-cap="${e(x.titulo)}"><img src="${e(im)}" alt="Bordado: ${e(x.titulo)}" loading="lazy"></button>
+        <figcaption>${e(x.titulo)}<br><a class="tex-link" href="#dossie/fabulacoes/${encodeURIComponent(x.id)}">Ver na fabulação</a></figcaption></figure>`;
+    }).join('');
+    box.querySelectorAll('[data-fab-img]').forEach(b => b.onclick = () => CD.lightbox(b.dataset.fabImg, b.dataset.fabCap));
+  })();
 })();

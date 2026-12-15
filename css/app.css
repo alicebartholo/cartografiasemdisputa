@@ -887,6 +887,27 @@ body[data-mapa="cos"] #mapaTitulo b { color: #2f4fa8; }
 #posterView.loading .pos-load { display: block; }
 @media (max-width: 760px) { #posBar { gap: 6px; padding: 8px 10px; } #posBar h2 { display: none; } #posBar .lbl { display: none; } #posBar .cad-zoom { margin-right: auto; } }
 
+/* mapa físico: visualizador A0 (altura fixa) + mapa têxtil (rolável) */
+#posterView.on { display: block; overflow-y: auto; }
+.pos-a0 { display: flex; flex-direction: column; height: min(86vh, 820px); min-height: 420px; }
+.pos-tex { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; background: var(--bg); color: var(--text); }
+.pos-tex-head { margin-bottom: 10px; }
+.pos-tex-head h2 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(24px, 3vw, 32px); color: var(--navy); margin: 4px 0 14px; letter-spacing: .01em; }
+.tex-sub { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 18px; color: var(--navy); margin: 44px 0 6px; letter-spacing: .01em; }
+.tex-full { margin: 24px 0 8px; }
+.tex-full .tex-zoom { display: block; width: 100%; padding: 0; border: 2px solid #111; background: #fff; cursor: zoom-in; }
+.tex-full img { width: 100%; height: auto; display: block; }
+.tex-full figcaption { font: 13px var(--font-mono); color: var(--muted); margin-top: 8px; }
+.tex-full figcaption a { color: var(--accent); }
+.tex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 14px; }
+.tex-item { margin: 0; }
+.tex-item .tex-zoom { display: block; width: 100%; padding: 0; border: 1px solid #111; background: #fff; cursor: zoom-in; }
+.tex-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.tex-item figcaption { font: 12px var(--font-mono); color: #333; margin-top: 6px; line-height: 1.35; }
+.tex-enc .tex-item img { aspect-ratio: 3 / 4; object-fit: contain; background: #efede6; }
+.tex-enc .tex-item .tex-link { display: inline-block; font: 11px var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: .03em; margin-top: 3px; }
+@media (max-width: 760px) { .pos-a0 { height: min(62vh, 560px); } .pos-tex { padding: 36px 16px 60px; } }
+
 /* ===== Arquivo: subnavegação comum (narrativas e fabulações · dossiês · caderno · mapa físico) ===== */
 #arqNav { position: fixed; top: var(--top); left: 0; right: 0; height: 46px; z-index: 45; display: none; justify-content: center; align-items: stretch; background: #fff; border-bottom: 2px solid #0a0a0a; overflow-x: auto; scrollbar-width: none; }
 #arqNav::-webkit-scrollbar { display: none; }
