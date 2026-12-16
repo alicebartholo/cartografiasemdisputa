@@ -9,7 +9,7 @@
   M.mapa = 'cos';
   const inMapa = d => !CD.LAYER_MAPAS || !CD.LAYER_MAPAS[d.id] || CD.LAYER_MAPAS[d.id].includes(M.mapa);
   const catNoMapa = c => !CD.MAPAS || CD.MAPAS[M.mapa].cats.includes(c);
-  const layerIds = def => def.tipo === 'fill' ? [def.id + '-f', def.id + '-l'] : def.tipo === 'bordado' ? [def.id + '-f', def.id + '-lim', ...def.obras.map((o, i) => def.id + '-img' + i)] : def.tipo === 'misto' ? [def.id + '-l', def.id] : def.tipo === 'calor' ? [def.id + '-h', def.id] : [def.id];
+  const layerIds = def => def.tipo === 'fill' ? [def.id + '-f', def.id + '-l', ...(def.fluxo ? [def.id + '-fx', def.id + '-pt'] : [])] : def.tipo === 'bordado' ? [def.id + '-f', def.id + '-lim', ...def.obras.map((o, i) => def.id + '-img' + i)] : def.tipo === 'misto' ? [def.id + '-l', def.id] : def.tipo === 'calor' ? [def.id + '-h', def.id] : [def.id];
   const def = id => CD.LAYERS.find(l => l.id === id);
 
   /* ======================================================= estilo base */
@@ -142,6 +142,7 @@
     if (d.tipo === 'fill') {
       map.addLayer({ id: d.id + '-f', type: 'fill', source: d.id, paint: { 'fill-color': d.corExpr || d.cor, 'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], Math.min(1, (d.opac || .4) + .25) * op, (d.opac || .4) * op] } }, before);
       map.addLayer({ id: d.id + '-l', type: 'line', source: d.id, paint: { 'line-color': d.linha || d.corExpr || d.cor, 'line-width': ['interpolate', ['linear'], ['zoom'], 5, .5, 10, 1.6], 'line-opacity': .9 * op } }, before);
+      if (d.fluxo) addFluxo(d, before, op);
     } else if (d.tipo === 'line') {
       const paint = { 'line-color': d.corExpr || d.cor, 'line-width': d.largura || 1.5, 'line-opacity': .9 * op };
       if (d.dash) paint['line-dasharray'] = d.dash;
@@ -216,6 +217,44 @@
     };
     map.on('sourcedata', onData); map.on('error', onErr);
   }
+  /* ======================================================= água em movimento
+     três camadas juntas: linhas de corrente (tracejado que desce o rio), partículas (traços curtos e claros, mais rápidos)
+     e respiração (a opacidade da água pulsa devagar). Tudo no sentido da corrente: o Tapajós desce para o norte até o Amazonas. */
+  const fxOpac = k => ['interpolate', ['linear'], ['zoom'], 6, 0, 7.5, .5 * k, 11, .65 * k];
+  const ptOpac = k => ['interpolate', ['linear'], ['zoom'], 6.5, 0, 8, .85 * k];
+  const reduz = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // desloca o padrão [traço, vão] ao longo da linha; s decrescente = o padrão anda para o fim da linha (rio abaixo)
+  function dashSeq(dash, gap, n) {
+    const L = dash + gap, out = [];
+    for (let i = 0; i < n; i++) { const s = (L - L * i / n) % L; out.push(s < dash ? [dash - s, gap, s, 0] : [0, L - s, dash, s - dash]); }
+    return out;
+  }
+  const SEQ_FX = dashSeq(4, 5, 30), SEQ_PT = dashSeq(1.2, 14, 40);
+  function addFluxo(d, before, op) {
+    const map = M.map;
+    if (!map.getSource(d.id + '-fluxo')) map.addSource(d.id + '-fluxo', { type: 'geojson', data: d.fluxo });
+    map.addLayer({ id: d.id + '-fx', type: 'line', source: d.id + '-fluxo', filter: ['==', ['get', 'k'], 'fx'], layout: { 'line-cap': 'butt', 'line-join': 'round' },
+      paint: { 'line-color': '#d8eef8', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, .5, 10, 1, 13, 1.6], 'line-opacity': fxOpac(op), 'line-dasharray': SEQ_FX[0] } }, before);
+    map.addLayer({ id: d.id + '-pt', type: 'line', source: d.id + '-fluxo', filter: ['==', ['get', 'k'], 'pt'], layout: { 'line-cap': 'butt', 'line-join': 'round' },
+      paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1.2, 10, 2, 13, 3], 'line-opacity': ptOpac(op), 'line-dasharray': SEQ_PT[0] } }, before);
+    startFluxo(d);
+  }
+  function startFluxo(d) {
+    if (d._fluxoOn || reduz()) return; d._fluxoOn = true;
+    const map = M.map; let iF = 0, iP = 0, tF = 0, tP = 0, tB = 0;
+    const visivel = () => !document.hidden && (!CD.App || CD.App.isMap()) && map.getLayer(d.id + '-fx') && map.getLayoutProperty(d.id + '-fx', 'visibility') !== 'none';
+    function frame(t) {
+      requestAnimationFrame(frame);
+      if (!visivel()) return;
+      if (t - tF > 90) { tF = t; iF = (iF + 1) % SEQ_FX.length; map.setPaintProperty(d.id + '-fx', 'line-dasharray', SEQ_FX[iF]); }
+      if (t - tP > 45) { tP = t; iP = (iP + 1) % SEQ_PT.length; map.setPaintProperty(d.id + '-pt', 'line-dasharray', SEQ_PT[iP]); }
+      if (t - tB > 140) {   // respiração: ciclo de ~7 s
+        tB = t; const k = (d.opMul == null ? 1 : d.opMul) * (1 + .14 * Math.sin(t / 7000 * 2 * Math.PI)), o = d.opac || .4;
+        map.setPaintProperty(d.id + '-f', 'fill-opacity', ['case', ['boolean', ['feature-state', 'hover'], false], Math.min(1, o + .25) * k, o * k]);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
   function setVis(d, v) {
     if (d.tipo === 'html') {
       if (d.id === 'pontos') { applyPointVis(); return; }
@@ -230,6 +269,7 @@
     d.opMul = k; const map = M.map;
     if (!map.getLayer(layerIds(d)[0])) return;
     if (d.tipo === 'fill') {
+      if (d.fluxo && map.getLayer(d.id + '-fx')) { map.setPaintProperty(d.id + '-fx', 'line-opacity', fxOpac(k)); map.setPaintProperty(d.id + '-pt', 'line-opacity', ptOpac(k)); }
       map.setPaintProperty(d.id + '-f', 'fill-opacity', ['case', ['boolean', ['feature-state', 'hover'], false], Math.min(1, (d.opac || .4) + .25) * k, (d.opac || .4) * k]);
       map.setPaintProperty(d.id + '-l', 'line-opacity', .9 * k);
     } else if (d.tipo === 'line') map.setPaintProperty(d.id, 'line-opacity', .9 * k);

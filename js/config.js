@@ -149,7 +149,9 @@ CD.LAYERS = [
 
   // ---------------- águas
   { id: 'agua', grupo: 'agua', nome: 'Massas d’água', sub: 'rios e lagos', arquivo: 'data/massa_dagua.geojson', tipo: 'fill', on: true,
-    cor: '#2f8fae', opac: 0.55, linha: '#7fd0e6', sw: { cor: '#2f8fae' }, info: () => [['Fonte', 'ANA — base hidrográfica']] },
+    cor: '#2f8fae', opac: 0.55, linha: '#7fd0e6', sw: { cor: '#2f8fae' }, fluxo: 'data/agua_fluxo.geojson',
+    desc: 'A água se move no sentido da corrente: o Tapajós desce para o norte até encontrar o Amazonas em Santarém, e o Amazonas segue para o leste. Linhas de corrente, partículas e a respiração da água são ilustrativas, sem velocidade real. Linhas de fluxo traçadas a partir da drenagem da ANA.',
+    info: () => [['Fonte', 'ANA — base hidrográfica']] },
   // ---------------- infraestrutura
   { id: 'rodovia', grupo: 'infra', nome: 'Rodovias', sub: 'BR-163, BR-230 e estaduais', arquivo: 'data/rodovia.geojson', tipo: 'line', on: true,
     corExpr: ['match', ['get', 'revestimento'], 'Pavimentado', '#e8505f', '#f08f98'], largura: ['interpolate', ['linear'], ['zoom'], 6, 0.8, 11, 2.4], sw: { cor: '#e8505f', forma: 'line' },
